@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Poptávka laboratorních rozborů vína – Vinařský dům Kopeček</title>
-<style>FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=jIt8JUfEfgXvS8fzwsM20B5EDOUMsE7I6Rjrywr0PrMXv7g4gpRg3gLl0FWiOeQQ8pHKh7hlc5OHMEGJtScnFoutaKv0H5fcXfvCNRHYKpam1Xwu_dw3O5kjgVEOpLzsjyXPcHjpotyQpqiIIZ92LFz8cjGnTY3d1vPXz6sUhS-Ge5Ydyx6bEmWtnV4IGQf43359Eugq_uAmjNG1fTZfQ4GhGjk7gHc0CebPkh1ro2AyFA1Tp6K5civ_hPQkjgByRc8mSNJ7Am4uSu12EGH-L64WJaLttPxIA0mB3Ao79XLpsKyB5fcj47ajNNl9DfPo" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=H9SYUQpNTHsfW8z56tlpD995EzEelmcKlncMynkbmTTcMBTtMPC02FyYRS9TUcJoMfIVYcXSh1qCcA83C1mCwi01WWw2QaJS-EkPjay87dano6H8YCbwoNOOgNg_OHXMdXDIWSkE81_tc2qg3K1U8Aa6lGwjvTE61uk3ocfw6cYrrS3oU0nHMYqZLxRjGiFm5JuLiBJ3y446tJ6ax-cUhnVGav-slBa1_uAXl_URsXuyXF6THFnA7nfGQiDMuo_9Jcmbm5c5gFEdLUzvh70j6SXnbwnJnpxPgFQHH28nWKc_jKSLTgy5ZbNUSII4rcdlAaMd7coxTzaAeQ5UsefuNA" charset="UTF-8"></script><style>
 :root{--ink:#243024;--muted:#667266;--olive:#657d36;--olive2:#4c622e;--light:#f5f7ef;--line:#dfe6d9;--white:#fff;--warn:#7c5c1e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -42,13 +42,13 @@ label{font-weight:680;font-size:13px}label .muted{font-weight:400}
 .sample.active{background:#fff}.sample-main .sample-select{display:flex;align-items:center;gap:8px}.sample-main .sample-select b{font-size:15px;font-variant-numeric:tabular-nums}
 .sample select{min-height:40px;padding:8px 9px;font-size:13px}.sample input[type=text]{min-height:40px;padding:8px 9px;font-size:13px}
 .sample .extra-button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px;font-size:12px;font-weight:700;color:var(--olive2);width:100%;text-align:left}
-.sample .extra-button:hover{border-color:var(--olive)}.amount{font-weight:850;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sample .extra-button:hover{border-color:var(--olive)}.sample .extra-button{min-height:40px}.amount{font-weight:850;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .delete{border:0;background:transparent;color:#9b7d73;font-size:18px;width:33px;height:36px;border-radius:7px}.delete:hover{background:#fff1ed}
 .sample-info{margin:-1px 12px 11px 80px;color:var(--muted);font-size:11px}
 .sample-info .pill{color:#476338;background:#f0f5e9;padding:2px 6px;border-radius:6px;display:inline-block;margin-right:5px}
 .sample-detail{margin:0 12px 12px 80px;padding:13px;background:#f9fbf6;border:1px solid var(--line);border-radius:10px}
 .sample-detail h4{font-size:13px;margin:0 0 7px}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
-.check-option{display:flex;gap:8px;align-items:start;padding:7px 2px;font-weight:450;line-height:1.3}.check-option input{flex:none;margin-top:0}.check-option span{font-size:12px;flex:1}.check-option em{font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap}
+.check-option{display:flex;gap:10px;align-items:center;padding:10px 4px;min-height:44px;font-weight:450;line-height:1.35;cursor:pointer}.check-option input{flex:none;margin-top:0}.check-option span{font-size:13px;flex:1}.check-option em{font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap}
 .small-muted{font-size:12px;color:var(--muted)}.inline-warning{color:var(--warn);font-size:12px}.info{padding:10px 12px;background:#f4f7eb;border-radius:9px;font-size:12px;color:#4f6337}
 .warning{padding:10px 12px;background:#fff8e6;border:1px solid #ecda9d;border-radius:9px;font-size:12px;color:#785920}
 .sample-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -67,7 +67,7 @@ footer{font-size:12px;color:#728071;margin-top:13px}.mobile-bottom{display:none}
 #toast[hidden],[hidden]{display:none!important}
 #toast{position:fixed;top:15px;right:15px;z-index:30;background:#2e4825;color:#fff;padding:11px 15px;border-radius:10px;box-shadow:0 5px 20px #0003;font-size:13px}
 @media(max-width:980px){.summary-layout{grid-template-columns:1fr}.bulk-line{grid-template-columns:1fr auto}.bulk-line label{grid-column:1/-1}.sample-head{display:none}.sample-main{grid-template-columns:52px minmax(90px,1fr) minmax(170px,1.6fr) minmax(120px,1fr) 82px 30px;gap:7px}.sample-info,.sample-detail{margin-left:72px}}
-@media(max-width:760px){.wrap{padding:20px 12px 105px}.panel{padding:16px;border-radius:13px}.bulk-line{grid-template-columns:1fr}.bulk-line button{width:100%}.sample-main{display:grid;grid-template-columns:45px minmax(0,1fr) auto;grid-template-areas:'n lbl del' 'type type type' 'extras extras price';gap:8px 10px;padding:11px}.sample-select{grid-area:n}.sample-label{grid-area:lbl}.sample-kind{grid-area:type}.sample-extras{grid-area:extras}.sample .extra-button{width:auto}.sample-price{grid-area:price;align-self:center}.sample-delete{grid-area:del;text-align:right}.sample-info,.sample-detail{margin:0 11px 11px}.sample-info{margin-top:-2px}.check-grid{grid-template-columns:1fr}.contact-fields{grid-template-columns:1fr}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 13px max(11px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px #253d1720}.mobile-bottom .primary{flex:1}.mobile-bottom .mini-total{font-weight:850;font-size:15px;white-space:nowrap}.sample-list{margin-top:4px}}
+@media(max-width:760px){.wrap{padding:20px 12px 105px}.panel{padding:16px;border-radius:13px}.bulk-line{grid-template-columns:1fr}.bulk-line button{width:100%}.sample-main{display:grid;grid-template-columns:45px minmax(0,1fr) auto;grid-template-areas:'n lbl del' 'type type type' 'extras extras price';gap:8px 10px;padding:11px}.sample-select{grid-area:n}.sample-label{grid-area:lbl}.sample-kind{grid-area:type}.sample-extras{grid-area:extras}.sample .extra-button{width:auto}.sample-price{grid-area:price;align-self:center}.sample-delete{grid-area:del;text-align:right}.sample-info,.sample-detail{margin:0 11px 11px}.sample-info{margin-top:-2px}.check-grid{grid-template-columns:1fr}.check-option{min-height:48px}.contact-fields{grid-template-columns:1fr}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 13px max(11px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px #253d1720}.mobile-bottom .primary{flex:1}.mobile-bottom .mini-total{font-weight:850;font-size:15px;white-space:nowrap}.sample-list{margin-top:4px}}
 @media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.sample-main{grid-template-columns:40px minmax(0,1fr) 32px}.sample .extra-button{font-size:11px;padding:7px}.bulk-title span{max-width:185px}}
 @media print{.mobile-bottom,.bulk,.delete,button,.sample-select input,.contact-panel{display:none!important}.sample{break-inside:avoid}}
 </style>
@@ -90,7 +90,7 @@ footer{font-size:12px;color:#728071;margin-top:13px}.mobile-bottom{display:none}
 <div class="controls" style="margin-top:8px"><label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="select-all" checked onchange="toggleAll(this.checked)"> Vybrat všechny vzorky</label><button class="text-button" onclick="clearSelection()" type="button">Zrušit výběr</button></div>
 <div class="bulk-line"><div><label for="bulk-kind">Hlavní rozbor / balíček</label><select id="bulk-kind"></select></div><button class="primary" type="button" id="apply-kind" onclick="applyKind()">Nastavit vybraným</button></div>
 <div class="bulk-line"><div><label for="bulk-extra">Doplňkové stanovení (volitelné)</label><select id="bulk-extra"></select></div><button class="secondary" type="button" id="apply-extra" onclick="applyExtra()">Přidat vybraným</button></div>
-<p class="hint" style="margin-top:8px">Při hromadném nastavení se mění pouze označené lahvičky. Dříve přidaná doplňková stanovení se zachovají.</p>
+<p class="hint" style="margin-top:8px">Můžete vybrat i „Pouze jednotlivá stanovení“. V takovém případě nastavíte konkrétní testy u příslušné lahvičky. Při hromadném nastavení se upraví jen označené lahvičky.</p>
 </div>
 <div class="topline" style="margin-top:18px"><h3 style="margin:0">Seznam lahviček</h3><span class="muted" id="sample-status"></span></div>
 <div class="sample-head" aria-hidden="true"><div>Vzorek</div><div>Označení (volitelné)</div><div>Hlavní rozbor</div><div>Další testy</div><div style="text-align:right">Cena</div><div></div></div>
@@ -155,6 +155,7 @@ const extras=[
 ];
 
 
+// V7: opravené mobilní přidávání jednotlivých stanovení a stabilní zaškrtávání.
 // Používáme jednotlivé fyzické lahvičky, nikoliv skupiny rozborů.
 // Neznámé ceny balíčků v 'kinds' jsou testovací 1 Kč; u samostatných rozborů bez balíčku 0 Kč.
 const noPackage={id:'individual',name:'Pouze jednotlivá stanovení',category:'other',method:'Dle zvolených stanovení',detail:'Bez balíčku, vyberte samostatné analýzy',parameters:[],price:0};
@@ -188,25 +189,64 @@ function clearSelection(){toggleAll(false)}
 function renderSelection(){const n=state.selected.size,m=state.samples.length;$('selected-count').textContent=`Vybráno ${n} z ${m} vzorků`;$('select-all').checked=n===m;$('select-all').indeterminate=n>0&&n<m;$('apply-kind').disabled=n===0;$('apply-extra').disabled=n===0}
 function applyKind(){const id=$('bulk-kind').value;if(!id||!kind(id)){toast('Nejprve vyberte rozbor.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){s.kind=id;s.open=id==='alpha-custom'||s.open}}render();toast(`Rozbor „${kind(id).name}“ nastaven u ${state.selected.size} vzorků.`)}
 function applyExtra(){const id=Number($('bulk-extra').value);if(!extra(id)){toast('Nejprve vyberte doplňkové stanovení.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){if(!s.kind)s.kind='individual';if(!s.extras.includes(id))s.extras.push(id)}}render();toast(`Stanovení přidáno k ${state.selected.size} vzorkům.`)}
-function changeKind(id,value){const s=sample(id);if(!s||value&&!kind(value))return;s.kind=value;s.open=value==='alpha-custom'?true:s.open;render()}
+// Překreslujeme pouze změněný řádek, ne všech 10/100 lahviček.
+// Na Safari by výměna celého seznamu při změně checkboxu rušila dotykové ovládání a posouvala stránku.
+function renderOneSample(id){
+ const index=state.samples.findIndex(s=>s.id===id),old=$('sample-'+id);
+ if(index>=0&&old)old.outerHTML=sampleHTML(state.samples[index],index);
+ countText();renderSummary();
+}
+function syncSampleValues(id){
+ const s=sample(id),row=$('sample-'+id);if(!s||!row)return;
+ const price=row.querySelector('.sample-price');if(price)price.textContent=money(rowPrice(s));
+ const btn=row.querySelector('.extra-button');if(btn)btn.textContent=extraButtonLabel(s);
+ const info=row.querySelector('.sample-info');if(info)info.innerHTML=sampleInfoHTML(s);
+ countText();renderSummary();
+}
+function changeKind(id,value){
+ const s=sample(id);if(!s||(value&&!kind(value)))return;
+ s.kind=value;
+ // U samostatných stanovení je jejich seznam podstatou výběru: musí se ihned zobrazit.
+ if(value==='individual'||value==='alpha-custom')s.open=true;
+ renderOneSample(id);
+}
 function changeLabel(id,value){const s=sample(id);if(s)s.label=value}
-function toggleExtra(id,extraId,checked){const s=sample(id);if(!s||!extra(extraId))return;s.extras=checked?[...new Set([...s.extras,extraId])]:s.extras.filter(x=>x!==extraId);s.open=true;render()}
-function toggleAlpha(id,a,checked){const s=sample(id);if(!s||!alphaAnalytes.includes(a))return;s.alpha=checked?[...new Set([...s.alpha,a])]:s.alpha.filter(x=>x!==a);s.open=true;render()}
-function toggleDetail(id){const s=sample(id);if(s){s.open=!s.open;renderSamples()}}
+function toggleExtra(id,extraId,checked){
+ const s=sample(id);if(!s||!extra(extraId))return;
+ s.extras=checked?[...new Set([...s.extras,extraId])]:s.extras.filter(x=>x!==extraId);
+ // Zachováváme existující DOM checkboxů a pozici na stránce, měníme jen cenu a souhrn.
+ syncSampleValues(id);
+}
+function toggleAlpha(id,a,checked){
+ const s=sample(id);if(!s||!alphaAnalytes.includes(a))return;
+ s.alpha=checked?[...new Set([...s.alpha,a])]:s.alpha.filter(x=>x!==a);
+ syncSampleValues(id);
+}
+function toggleDetail(id){const s=sample(id);if(s){s.open=!s.open;renderOneSample(id)}}
 function copySettings(id){const source=sample(id);if(!source)return;const targets=state.samples.filter(s=>state.selected.has(s.id)&&s.id!==id);if(!targets.length){toast('Označte jiné vzorky, do kterých chcete zkopírovat nastavení.');return}if(!confirm(`Přepsat rozbory a doplňková stanovení u ${targets.length} dalších označených vzorků?`))return;targets.forEach(s=>{s.kind=source.kind;s.extras=[...source.extras];s.alpha=[...source.alpha]});render();toast(`Nastavení zkopírováno do ${targets.length} vzorků.`)}
-function sampleHTML(s,i){const num=String(i+1).padStart(2,'0');const k=kind(s.kind);const count=s.extras.length;
- const extraText=count?`${count} další ${count===1?'test':count<5?'testy':'testů'}`:'Další stanovení';
- const info=k?`${k.method}${k.parameters.length?' · '+k.parameters.join(', '):''}`:'Vyberte požadovaný rozbor';
+function extraButtonLabel(s){
+ const n=s.extras.length;
+ if(s.open)return `Skrýt výběr stanovení${n?' ('+n+' vybráno)':''}`;
+ if(s.kind==='individual')return n?`Upravit jednotlivá stanovení (${n})`:'Vybrat jednotlivá stanovení';
+ return n?`Upravit další testy (${n})`:'+ Přidat jednotlivá stanovení';
+}
+function sampleInfoHTML(s){
+ const k=kind(s.kind);
+ if(!k)return '<span class="empty-badge">Vyberte požadovaný rozbor</span>';
+ const text=k.parameters.join(' · ')||'Rozsah dle výběru / potvrzení laboratoře';
+ return `<span class="pill">${esc(k.method)}</span>${esc(text)}${s.kind==='alpha-custom'&&s.alpha.length?' · Alpha: '+esc(s.alpha.join(', ')):''}`;
+}
+function sampleHTML(s,i){const num=String(i+1).padStart(2,'0');const k=kind(s.kind);
  const extrasHTML=extras.map(e=>`<label class="check-option"><input type="checkbox" ${s.extras.includes(e.id)?'checked':''} onchange="toggleExtra(${s.id},${e.id},this.checked)"><span>${esc(e.name)}</span><em>${money(e.price)}</em></label>`).join('');
  const alphaHTML=s.kind==='alpha-custom'?`<h4>Stanovení analyzátorem Alpha</h4><div class="check-grid">${alphaAnalytes.map(a=>`<label class="check-option"><input type="checkbox" ${s.alpha.includes(a)?'checked':''} onchange="toggleAlpha(${s.id},'${a}',this.checked)"><span>${esc(a)}</span></label>`).join('')}</div>`:'';
  return `<article class="sample" id="sample-${s.id}"><div class="sample-main">
  <div class="sample-select"><input aria-label="Vybrat vzorek ${i+1} pro hromadnou úpravu" type="checkbox" ${state.selected.has(s.id)?'checked':''} onchange="selectSample(${s.id},this.checked)"><b>${num}</b></div>
  <div class="sample-label"><input type="text" aria-label="Označení vzorku ${i+1}" placeholder="Nepovinné označení" value="${esc(s.label)}" oninput="changeLabel(${s.id},this.value)"></div>
  <div class="sample-kind"><select aria-label="Hlavní rozbor vzorku ${i+1}" onchange="changeKind(${s.id},this.value)">${optionGroupHTML('— Vyberte rozbor —').replace(`value="${s.kind}"`,`value="${s.kind}" selected`)}</select></div>
- <div class="sample-extras"><button type="button" class="extra-button" onclick="toggleDetail(${s.id})" aria-expanded="${s.open}">${s.open?'Skrýt testy':'+'+' '+extraText}${s.kind==='alpha-custom'&&!s.alpha.length?' · vyplnit':''}</button></div>
+ <div class="sample-extras"><button type="button" class="extra-button" onclick="toggleDetail(${s.id})" aria-expanded="${s.open}">${esc(extraButtonLabel(s))}</button></div>
  <div class="amount sample-price">${money(rowPrice(s))}</div><div class="sample-delete"><button class="delete" type="button" title="Odebrat vzorek ${i+1}" aria-label="Odebrat vzorek ${i+1}" onclick="removeSample(${s.id})">×</button></div>
- </div><div class="sample-info">${k?`<span class="pill">${esc(k.method)}</span>${esc(k.parameters.join(' · ')||'Rozsah dle výběru / potvrzení laboratoře')}`:`<span class="empty-badge">${esc(info)}</span>`}${s.kind==='alpha-custom'&&s.alpha.length?' · Alpha: '+esc(s.alpha.join(', ')):''}</div>
- ${s.open?`<div class="sample-detail">${alphaHTML}${s.kind==='alpha-custom'?'<div style="height:12px"></div>':''}<h4>Doplňková samostatná stanovení</h4><p class="small-muted">Vybrané testy se přidají k tomuto konkrétnímu vzorku. Pozor na možné překrytí s balíčkem.</p><div class="check-grid">${extrasHTML}</div><div class="sample-actions"><button type="button" class="secondary small" onclick="copySettings(${s.id})">Kopírovat toto nastavení do označených vzorků</button><button type="button" class="text-button" onclick="toggleDetail(${s.id})">Hotovo, sbalit</button></div></div>`:''}
+ </div><div class="sample-info">${sampleInfoHTML(s)}</div>
+ ${s.open?`<div class="sample-detail">${alphaHTML}${s.kind==='alpha-custom'?'<div style="height:12px"></div>':''}<h4>Doplňková samostatná stanovení</h4><p class="small-muted">Zaškrtněte požadovaná stanovení pro tuto lahvičku. Cena a souhrn se přepočítají okamžitě. U balíčků pozor na možné překrytí testů.</p><div class="check-grid">${extrasHTML}</div><div class="sample-actions"><button type="button" class="secondary small" onclick="copySettings(${s.id})">Kopírovat toto nastavení do označených vzorků</button><button type="button" class="text-button" onclick="toggleDetail(${s.id})">Hotovo, sbalit</button></div></div>`:''}
  </article>`}
 function renderSamples(){$('sample-list').innerHTML=state.samples.map(sampleHTML).join('')}
 function renderSummary(){const t=total(),n=state.samples.length;$('total').textContent=money(t);$('mobile-total').textContent=money(t);$('total-count').textContent=`${n} ${qtyLabel(n)} · ${missing().length} bez kompletního výběru`;

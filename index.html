@@ -1,35 +1,228 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorní rozbory vína – konfigurátor poptávky</title><style>
-:root{--ink:#243024;--muted:#667266;--olive:#657d36;--light:#f5f7ef;--line:#e1e7dc;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f8f9f5;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1060px;margin:0 auto;padding:34px 18px 100px}.top{max-width:770px;margin-bottom:26px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--olive);font-size:12px;font-weight:800}.top h1{font-family:Georgia,serif;font-size:clamp(30px,4.5vw,48px);line-height:1.12;margin:12px 0}.lead{color:var(--muted);font-size:17px}.stepper{display:flex;gap:8px;margin:22px 0}.stepper span{height:5px;flex:1;border-radius:9px;background:var(--line)}.stepper span.on{background:var(--olive)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.panel,.summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 20px #253d1708}.summary{position:sticky;top:16px}.heading{font-family:Georgia,serif;font-size:25px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:14px}.hint{margin:8px 0 0}.stack{display:grid;gap:10px}.cardOption{display:flex;gap:12px;align-items:center;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;width:100%;color:var(--ink)}.cardOption:hover,.cardOption:focus-visible{border-color:var(--olive);outline:0}.cardOption.active{border:2px solid var(--olive);background:#f8faf3;padding:12px}.cardOption .content{flex:1}.cardOption b{display:block;font-size:14px}.cardOption small{display:block;color:var(--muted);margin-top:3px}.price{white-space:nowrap;font-weight:750}.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.primary,.secondary{border-radius:10px;padding:12px 19px;font-weight:750;border:1px solid var(--olive)}.primary{background:var(--olive);color:white}.secondary{background:white;color:var(--olive)}.primary:disabled{opacity:.45;cursor:not-allowed}label.field{display:block;font-weight:700;margin:15px 0 5px;font-size:14px}input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1px solid #cfd8c9;border-radius:10px;padding:12px;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:white;color:var(--ink)}.chip.active{background:var(--olive);color:white;border-color:var(--olive)}.sample{display:flex;gap:8px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px}.sample.selected{border-color:var(--olive);background:var(--light)}.sample .sampleSelect{text-align:left;background:none;border:0;flex:1;min-width:0}.sample .sampleSelect b{display:block;overflow:hidden;text-overflow:ellipsis}.mini{background:transparent;color:var(--olive);border:0;font-size:13px;font-weight:700;padding:5px}.section-title{font-size:14px;font-weight:800;margin:18px 0 10px}.checkline{display:flex;gap:10px;align-items:start;border-bottom:1px solid #eef0ed;padding:10px 0}.checkline input{accent-color:var(--olive);margin-top:5px;width:18px;height:18px}.checkline .body{flex:1}.checkline strong{font-size:14px;display:block}.checkline small{display:block;color:var(--muted)}.sumline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.sumline b{font-weight:750}.total{font-size:29px;font-weight:850;margin-top:12px}.info{background:#f4f7ec;border-radius:10px;padding:12px;font-size:13px;color:#4e6234;margin:15px 0}.warning{background:#fff9e9;border:1px solid #f1df9f;border-radius:10px;padding:11px;font-size:13px;color:#715315;margin-top:10px}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.review{background:#f8faf5;border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0}.footer-note{font-size:12px;color:#748074;margin-top:20px}.hidden{display:none!important}@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static;order:2}.panel{padding:17px}.contact-grid{grid-template-columns:1fr}.wrap{padding-top:20px}.actions .primary{flex:1}.cardOption{padding:11px}.cardOption.active{padding:10px}}@media(min-width:801px){.summary{max-height:calc(100vh - 32px);overflow:auto}}@media print{.actions,.mini,.stepper{display:none!important}}
-</style></head><body><main class="wrap"><header class="top"><div class="eyebrow">Vinařský dům Kopeček · laboratorní služby</div><h1>Rozbor vína přesně podle vás</h1><p class="lead">Vyberte hotový balíček nebo jednotlivá stanovení. Každému vínu můžete přiřadit jiný rozbor. Nezávaznou poptávku připravíte bez registrace.</p></header><div class="stepper" id="steps"><span class="on"></span><span></span><span></span></div><div class="layout"><section class="panel" id="main"></section><aside class="summary" id="summary"></aside></div><p class="footer-note">Demonstrace konfigurátoru. Ceny odpovídají dodanému podkladu a jsou orientační včetně DPH; finální potvrzení a dopravu vzorků řeší provozovatel. Tato verze neodesílá osobní údaje na server.</p></main><script>
-const catalog=[{"id": 1, "name": "Rozbor vína: Skutečný alkohol + Cukr (glu + fru)", "price": 180, "ml": 200, "kind": "package"}, {"id": 2, "name": "Rozbor vína: Skutečný alkohol + Cukr + Celkové kyseliny", "price": 230, "ml": 200, "kind": "package"}, {"id": 3, "name": "Rozbor vína: Alkohol + Cukr + Kyseliny + Volná a veškerá SO₂", "price": 320, "ml": 200, "kind": "package"}, {"id": 4, "name": "Celkový laboratorní rozbor vína (včetně těkavek a extraktu)", "price": 550, "ml": 200, "kind": "package"}, {"id": 5, "name": "Stanovení volné síry (SO₂ volná – titračně)", "price": 50, "ml": 100, "kind": "single"}, {"id": 6, "name": "Stanovení veškeré síry (SO₂ veškerá – titračně)", "price": 80, "ml": 100, "kind": "single"}, {"id": 7, "name": "Stanovení celkových kyselin (titračně dle OIV)", "price": 100, "ml": 200, "kind": "single"}, {"id": 8, "name": "Stanovení bílkovin a bílkovinné stability vína (Turbidimetr)", "price": 110, "ml": 200, "kind": "single"}, {"id": 9, "name": "Stanovení těkavých kyselin (destilačně dle OIV)", "price": 130, "ml": 200, "kind": "single"}, {"id": 10, "name": "Stanovení skutečného alkoholu (destilačně)", "price": 200, "ml": 500, "kind": "single"}, {"id": 11, "name": "Stanovení organických kyselin a pH (kompletní profil kyselin)", "price": 250, "ml": 500, "kind": "single"}, {"id": 12, "name": "Stanovení obsahu železa (spektrofotometrie)", "price": 250, "ml": 200, "kind": "single"}, {"id": 13, "name": "Cukr: Glukóza + Fruktóza (enzymaticky OIV)", "price": 320, "ml": 200, "kind": "single"}, {"id": 14, "name": "Cukr: Glukóza + Fruktóza + Sacharóza (enzymaticky OIV)", "price": 470, "ml": 200, "kind": "single"}, {"id": 15, "name": "Bezcukerný extrakt (kompletní profil)", "price": 700, "ml": 500, "kind": "single"}, {"id": 16, "name": "Dílčí stanovení 1 analytu (Alpha analyzátor)", "price": 100, "ml": 50, "kind": "single"}];
-const pkg=catalog.filter(i=>i.kind==='package'),singles=catalog.filter(i=>i.kind==='single');
-const state={step:0,mode:'guide',samples:[{key:1,name:'',pack:3,extras:[]}],current:1,contact:{name:'',email:'',phone:'',note:''},consent:false};let nextKey=2;
-const $=id=>document.getElementById(id);const money=n=>n.toLocaleString('cs-CZ')+' Kč';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sample=()=>state.samples.find(s=>s.key===state.current);const byId=id=>catalog.find(x=>x.id===id);
-// Exact coverage only: equivalent analytes in packages are represented by different methods in some single services.
-// Exclude only indisputable overlap at service level; otherwise display an overlap advisory for manual review.
-const overlap={1:[16],2:[16],3:[16],4:[16]};
-function amount(s){return (s.pack?byId(s.pack).price:0)+s.extras.reduce((a,id)=>a+byId(id).price,0)}
-function volume(s){return Math.max(0,...(s.pack?[byId(s.pack).ml]:[]),...s.extras.map(i=>byId(i).ml))}
-function render(){document.querySelectorAll('#steps span').forEach((e,i)=>e.classList.toggle('on',i<=state.step));$('summary').innerHTML=summaryHTML();$('main').innerHTML=state.step===0?startHTML():state.step===1?configureHTML():contactHTML();}
-function startHTML(){return `<h2 class="heading">Co potřebujete zjistit?</h2><p class="muted">Pomůžeme vám vybrat vhodný rozbor. Můžete také rovnou sestavit vlastní kombinaci.</p><div class="stack">${[
-['Zkontrolovat alkohol a cukr','Pro kontrolu prokvašení vína',1],['Zkontrolovat kyseliny','Alkohol, cukry a celkové kyseliny',2],['Připravit víno na lahvování','Včetně volné a veškeré síry',3],['Získat kompletní přehled','Včetně těkavých kyselin a extraktu',4],['Vybrat si vlastní stanovení','Sestavím si parametry sám',0],['Nevím, potřebuji poradit','Poptávka bez výběru rozboru',-1]
-].map(([t,d,v])=>`<button class="cardOption" onclick="start(${v})"><span class="content"><b>${t}</b><small>${d}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`}
-function configureHTML(){let s=sample();return `<h2 class="heading">Vaše vzorky vína</h2><p class="muted">Pro každé víno zvolte balíček, samostatná stanovení nebo jejich kombinaci.</p><div>${state.samples.map((x,i)=>`<div class="sample ${s.key===x.key?'selected':''}"><button class="sampleSelect" onclick="selectSample(${x.key})"><b>${esc(x.name)||'Vzorek '+(i+1)}</b><small>${money(amount(x))} · ${volume(x)?'min. orientačně '+volume(x)+' ml':'rozbor dosud nevybrán'}</small></button><button class="mini" onclick="duplicate(${x.key})" title="Duplikovat vzorek">Kopie</button>${state.samples.length>1?`<button class="mini" onclick="removeSample(${x.key})" title="Odstranit vzorek">✕</button>`:''}</div>`).join('')}</div><button class="secondary" onclick="addSample()">+ Přidat další víno</button><hr style="border:0;border-top:1px solid var(--line);margin:23px 0"><h3 class="section-title">Nastavení vybraného vzorku</h3><label class="field" for="wine">Název vína / šarže (nepovinné)</label><input id="wine" type="text" placeholder="Např. Ryzlink vlašský 2026" value="${esc(s.name)}" oninput="updateName(this.value)"><h3 class="section-title">Hotový balíček</h3><div class="stack">${[`<button class="cardOption ${s.pack===0?'active':''}" onclick="setPack(0)"><span class="content"><b>Bez balíčku – pouze jednotlivá stanovení</b></span></button>`,...pkg.map(p=>`<button class="cardOption ${s.pack===p.id?'active':''}" onclick="setPack(${p.id})"><span class="content"><b>${esc(p.name)}</b><small>Objem vzorku: ${p.ml} ml</small></span><span class="price">${money(p.price)}</span></button>`)].join('')}</div><h3 class="section-title">Přidat jednotlivá stanovení</h3><p class="muted">Lze kombinovat s balíčkem. U podobných parametrů měřených jinou metodou upozorníme na možné překrytí.</p><div>${singles.map(p=>`<label class="checkline"><input type="checkbox" ${s.extras.includes(p.id)?'checked':''} onchange="toggleExtra(${p.id},this.checked)"><span class="body"><strong>${esc(p.name)}</strong><small>${p.ml} ml vzorku</small></span><b class="price">${money(p.price)}</b></label>`).join('')}</div>${s.extras.includes(16)?'<div class="info">U dílčího stanovení 1 analytu napište požadovaný analyt do poznámky v posledním kroku.</div>':''}${s.pack&&s.extras.length?'<div class="warning">Pozor: některá jednotlivá stanovení se mohou parametricky překrývat s balíčkem, ale používají jinou metodu. Orientační cena je zatím součtem vybraných služeb. Laboratoř kombinaci před potvrzením prověří.</div>':''}<div class="actions"><button class="secondary" onclick="goto(0)">← Zpět</button><button class="primary" onclick="goto(2)">Pokračovat ke kontaktu →</button></div>`}
-function contactHTML(){let c=state.contact;return `<h2 class="heading">Kam se vám ozveme?</h2><p class="muted">Před odesláním si můžete vše zkontrolovat. Nic neplatíte online.</p>${state.samples.map((s,i)=>`<div class="review"><b>${esc(s.name)||'Vzorek '+(i+1)}</b><div class="muted">${s.pack?esc(byId(s.pack).name):'Bez balíčku'}${s.extras.map(id=>'<div>+ '+esc(byId(id).name)+'</div>').join('')}</div><b>${money(amount(s))}</b></div>`).join('')}<div class="contact-grid"><div><label class="field" for="name">Jméno a příjmení *</label><input id="name" type="text" autocomplete="name" value="${esc(c.name)}" oninput="state.contact.name=this.value"></div><div><label class="field" for="email">E-mail *</label><input id="email" type="email" autocomplete="email" value="${esc(c.email)}" oninput="state.contact.email=this.value"></div></div><label class="field" for="phone">Telefon (nepovinné)</label><input id="phone" type="tel" autocomplete="tel" value="${esc(c.phone)}" oninput="state.contact.phone=this.value"><label class="field" for="note">Poznámka / specifikace analytu (nepovinné)</label><textarea id="note" oninput="state.contact.note=this.value" placeholder="Např. zda je víno kvasící, nebo které parametry vás zajímají">${esc(c.note)}</textarea><label class="checkline"><input type="checkbox" ${state.consent?'checked':''} onchange="state.consent=this.checked"><span class="body"><strong>Seznámil/a jsem se s informacemi o zpracování osobních údajů *</strong><small>V ostré verzi bude odkaz na skutečné zásady ochrany osobních údajů provozovatele.</small></span></label><div class="actions"><button class="secondary" onclick="goto(1)">← Upravit rozbory</button><button class="primary" onclick="submitRequest()">Odeslat poptávku</button></div><p class="hint">Testovací verze: odesílání zatím není napojeno. Po kliknutí se zobrazí upozornění; žádná poptávka se neodešle. Před zveřejněním doplníme zabezpečené odesílání a automatické potvrzení zákazníkovi.</p><div id="message" aria-live="polite"></div>`}
-function summaryHTML(){let total=state.samples.reduce((sum,s)=>sum+amount(s),0);return `<div class="eyebrow">Vaše poptávka</div><h2 style="font-family:Georgia,serif;margin:10px 0">Souhrn</h2>${state.samples.map((s,i)=>`<div class="sumline"><span>${esc(s.name)||'Vzorek '+(i+1)}<br><small style="color:var(--muted)">${[s.pack?1:0,s.extras.length].reduce((a,b)=>a+b,0)} položek · ${volume(s)||'—'} ml*</small></span><b>${money(amount(s))}</b></div>`).join('')}<div class="total">${money(total)}</div><p class="hint">Orientační součet s DPH, bez dopravy. Finální rozsah a cenu potvrdíme individuálně.</p><div class="info">* Uvedené množství je pouze nejvyšší minimální objem jedné vybrané služby, nikoli laboratorně ověřený objem pro jejich kombinaci. Potřebné množství vám potvrdíme.</div><p class="hint">Zvoleno: ${state.samples.length} ${state.samples.length===1?'víno':state.samples.length<5?'vína':'vín'}</p>`}
-function start(v){state.samples=[{key:1,name:'',pack:v>0?v:0,extras:[]}];state.current=1;state.mode=v===-1?'advice':'configure';goto(v===-1?2:1)}function goto(n){state.step=n;render();window.scrollTo({top:0,behavior:'smooth'})}function selectSample(k){state.current=k;render()}
-function addSample(){let k=nextKey++;state.samples.push({key:k,name:'',pack:0,extras:[]});state.current=k;render()}
-function duplicate(k){let orig=state.samples.find(s=>s.key===k),key=nextKey++;state.samples.push({...orig,key,name:orig.name?orig.name+' (kopie)':'' ,extras:[...orig.extras]});state.current=key;render()}
-function removeSample(k){state.samples=state.samples.filter(s=>s.key!==k);if(state.current===k)state.current=state.samples[0].key;render()}
-function setPack(id){sample().pack=id;render()}function toggleExtra(id,on){let s=sample();s.extras=on?[...s.extras,id]:s.extras.filter(i=>i!==id);render()}
-function updateName(v){sample().name=v;let pos=document.activeElement.selectionStart;render();let inp=$('wine');inp.focus();inp.setSelectionRange(pos,pos)}
-function textRequest(){let a=['POPTÁVKA LABORATORNÍHO ROZBORU VÍNA','',...state.samples.flatMap((s,i)=>[`Vzorek ${i+1}: ${s.name||'bez názvu'}`,`Balíček: ${s.pack?byId(s.pack).name:'bez balíčku'}`,`Jednotlivá stanovení: ${s.extras.map(id=>byId(id).name).join('; ')||'žádná'}`,`Orientační cena: ${money(amount(s))}`,'']),`Orientační součet: ${money(state.samples.reduce((n,s)=>n+amount(s),0))}`,'',`Jméno: ${state.contact.name}`,`E-mail: ${state.contact.email}`,`Telefon: ${state.contact.phone}`,`Poznámka: ${state.contact.note}`,'','Poptávka bez závazné objednávky; ceny a objemy je nutné potvrdit.'];return a.join('\n')}
-function submitRequest(){
- if(!state.contact.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email)||!state.consent){
-  $('message').innerHTML='<div class="warning">Vyplňte jméno, platný e-mail a potvrďte seznámení s informacemi o osobních údajích.</div>';return;
- }
- $('message').innerHTML='<div class="info" role="status">Toto je zatím pouze ukázka. Poptávka nebyla odeslána. Pro skutečné odesílání je potřeba propojit formulář s e-mailovou službou.</div>';
-}
-async function copyRequest(){if(!state.contact.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email)||!state.consent){$('message').innerHTML='<div class="warning">Vyplňte jméno, platný e-mail a potvrďte seznámení s informacemi o osobních údajích.</div>';return}try{await navigator.clipboard.writeText(textRequest());$('message').innerHTML='<div class="info">Poptávka byla zkopírována do schránky. V této ukázce se neodesílá.</div>'}catch(e){let ta=document.createElement('textarea');ta.value=textRequest();ta.style.width='100%';ta.rows=14;$('message').replaceChildren(ta);ta.focus();ta.select()}}
-render();</script></body></html>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Poptávka laboratorních rozborů vína – Vinařský dům Kopeček</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=jIt8JUfEfgXvS8fzwsM20B5EDOUMsE7I6Rjrywr0PrMXv7g4gpRg3gLl0FWiOeQQ8pHKh7hlc5OHMEGJtScnFoutaKv0H5fcXfvCNRHYKpam1Xwu_dw3O5kjgVEOpLzsjyXPcHjpotyQpqiIIZ92LFz8cjGnTY3d1vPXz6sUhS-Ge5Ydyx6bEmWtnV4IGQf43359Eugq_uAmjNG1fTZfQ4GhGjk7gHc0CebPkh1ro2AyFA1Tp6K5civ_hPQkjgByRc8mSNJ7Am4uSu12EGH-L64WJaLttPxIA0mB3Ao79XLpsKyB5fcj47ajNNl9DfPo" charset="UTF-8"></script><style>
+:root{--ink:#243024;--muted:#667266;--olive:#657d36;--olive2:#4c622e;--light:#f5f7ef;--line:#dfe6d9;--white:#fff;--warn:#7c5c1e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#f8f9f5;color:var(--ink);font:15px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9ab75a;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:29px 20px 90px}
+h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(29px,4.2vw,45px);line-height:1.13;margin:10px 0 7px}h2{font-size:24px;margin:0 0 7px}h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px}.lead{color:var(--muted);max-width:780px;font-size:16px;margin:0 0 22px}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--olive)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 7px 22px #253d1708;margin-bottom:16px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.title-row{display:flex;gap:12px;align-items:start}.step-no{flex:none;display:inline-grid;place-items:center;background:var(--light);color:var(--olive2);width:30px;height:30px;border-radius:9px;font-weight:850;font-size:14px}
+.muted{color:var(--muted);font-size:13px}.hint{color:var(--muted);font-size:12px;margin:5px 0}
+button.primary,button.secondary,button.text-button{border:1px solid var(--olive);padding:11px 15px;border-radius:9px;font-weight:750;white-space:nowrap;line-height:1.25}
+button.primary{background:var(--olive);color:#fff}button.primary:hover{background:var(--olive2)}button.secondary{color:var(--olive2);background:white}button.secondary:hover{background:#f4f8ef}button.text-button{color:var(--olive2);background:transparent;border-color:transparent;padding:6px 8px;font-size:13px}
+button.danger{color:#92584d;border-color:#ecd9d3}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{width:100%;border:1px solid #ced8c6;background:white;color:var(--ink);border-radius:9px;min-height:43px;padding:10px 11px}
+input[type=checkbox]{accent-color:var(--olive);width:18px;height:18px;cursor:pointer}
+input[type=number]{max-width:100px;text-align:center}
+label{font-weight:680;font-size:13px}label .muted{font-weight:400}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.controls>div{flex:0 0 auto}.controls label{display:block;margin-bottom:5px}.controls button{margin-bottom:0}
+.steps-note{font-size:13px;color:var(--muted);margin:7px 0 0}
+.bulk{background:#f6f8f2;border:1px solid var(--line);padding:13px 15px;border-radius:12px;margin-top:12px}
+.bulk-line{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(170px,1fr) auto;gap:8px;align-items:end;margin-top:9px}
+.bulk-line label{display:block;margin-bottom:4px}.bulk-line select{min-width:0}.bulk-line button{height:43px}
+.bulk-title{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bulk-title strong{font-size:14px}.bulk-title span{font-size:12px;color:var(--muted)}
+.sample-head{display:grid;grid-template-columns:58px minmax(100px,.9fr) minmax(190px,1.5fr) minmax(125px,.8fr) 82px 37px;gap:10px;padding:0 12px 9px;color:var(--muted);font-size:12px;font-weight:750}
+.sample-head>div:last-child{text-align:right}
+.sample{border:1px solid var(--line);border-radius:11px;margin:0 0 8px;background:#fff;overflow:hidden}
+.sample-main{display:grid;grid-template-columns:58px minmax(100px,.9fr) minmax(190px,1.5fr) minmax(125px,.8fr) 82px 37px;align-items:center;gap:10px;padding:11px 12px}
+.sample.active{background:#fff}.sample-main .sample-select{display:flex;align-items:center;gap:8px}.sample-main .sample-select b{font-size:15px;font-variant-numeric:tabular-nums}
+.sample select{min-height:40px;padding:8px 9px;font-size:13px}.sample input[type=text]{min-height:40px;padding:8px 9px;font-size:13px}
+.sample .extra-button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px;font-size:12px;font-weight:700;color:var(--olive2);width:100%;text-align:left}
+.sample .extra-button:hover{border-color:var(--olive)}.amount{font-weight:850;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.delete{border:0;background:transparent;color:#9b7d73;font-size:18px;width:33px;height:36px;border-radius:7px}.delete:hover{background:#fff1ed}
+.sample-info{margin:-1px 12px 11px 80px;color:var(--muted);font-size:11px}
+.sample-info .pill{color:#476338;background:#f0f5e9;padding:2px 6px;border-radius:6px;display:inline-block;margin-right:5px}
+.sample-detail{margin:0 12px 12px 80px;padding:13px;background:#f9fbf6;border:1px solid var(--line);border-radius:10px}
+.sample-detail h4{font-size:13px;margin:0 0 7px}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.check-option{display:flex;gap:8px;align-items:start;padding:7px 2px;font-weight:450;line-height:1.3}.check-option input{flex:none;margin-top:0}.check-option span{font-size:12px;flex:1}.check-option em{font-size:12px;color:var(--muted);font-style:normal;white-space:nowrap}
+.small-muted{font-size:12px;color:var(--muted)}.inline-warning{color:var(--warn);font-size:12px}.info{padding:10px 12px;background:#f4f7eb;border-radius:9px;font-size:12px;color:#4f6337}
+.warning{padding:10px 12px;background:#fff8e6;border:1px solid #ecda9d;border-radius:9px;font-size:12px;color:#785920}
+.sample-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sample-actions .small{font-size:12px;padding:7px 10px}
+.empty-badge{background:#fff4db;color:#77591e;border-radius:6px;padding:2px 6px}
+.summary-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.summary-box{background:#f5f8ee;border-radius:12px;padding:16px}
+.summary-box .big{font-size:25px;font-weight:850;margin:5px 0;white-space:nowrap}
+.summary-list{list-style:none;padding:0;margin:6px 0 0}.summary-list li{display:flex;justify-content:space-between;gap:9px;border-bottom:1px solid #dee5d2;padding:7px 0;font-size:13px}.summary-list li span:last-child{white-space:nowrap}
+.details-list{display:grid;gap:9px;margin:12px 0 0}.details-line{padding:11px 13px;border:1px solid var(--line);border-radius:10px}.details-line b{display:block;font-size:14px}.details-line span{font-size:12px;color:var(--muted)}.details-line p{margin:4px 0 0;font-size:12px}
+.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.contact-fields>div label{display:block;margin:0 0 5px}
+.contact-full label{display:block;margin:13px 0 5px}
+.consent-line{display:flex;gap:9px;align-items:start;margin:14px 0}.consent-line input{flex:none;margin-top:2px}.consent-line span{font-size:12px;font-weight:450}
+.bottom-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 0}
+footer{font-size:12px;color:#728071;margin-top:13px}.mobile-bottom{display:none}
+#toast[hidden],[hidden]{display:none!important}
+#toast{position:fixed;top:15px;right:15px;z-index:30;background:#2e4825;color:#fff;padding:11px 15px;border-radius:10px;box-shadow:0 5px 20px #0003;font-size:13px}
+@media(max-width:980px){.summary-layout{grid-template-columns:1fr}.bulk-line{grid-template-columns:1fr auto}.bulk-line label{grid-column:1/-1}.sample-head{display:none}.sample-main{grid-template-columns:52px minmax(90px,1fr) minmax(170px,1.6fr) minmax(120px,1fr) 82px 30px;gap:7px}.sample-info,.sample-detail{margin-left:72px}}
+@media(max-width:760px){.wrap{padding:20px 12px 105px}.panel{padding:16px;border-radius:13px}.bulk-line{grid-template-columns:1fr}.bulk-line button{width:100%}.sample-main{display:grid;grid-template-columns:45px minmax(0,1fr) auto;grid-template-areas:'n lbl del' 'type type type' 'extras extras price';gap:8px 10px;padding:11px}.sample-select{grid-area:n}.sample-label{grid-area:lbl}.sample-kind{grid-area:type}.sample-extras{grid-area:extras}.sample .extra-button{width:auto}.sample-price{grid-area:price;align-self:center}.sample-delete{grid-area:del;text-align:right}.sample-info,.sample-detail{margin:0 11px 11px}.sample-info{margin-top:-2px}.check-grid{grid-template-columns:1fr}.contact-fields{grid-template-columns:1fr}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 13px max(11px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px #253d1720}.mobile-bottom .primary{flex:1}.mobile-bottom .mini-total{font-weight:850;font-size:15px;white-space:nowrap}.sample-list{margin-top:4px}}
+@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.sample-main{grid-template-columns:40px minmax(0,1fr) 32px}.sample .extra-button{font-size:11px;padding:7px}.bulk-title span{max-width:185px}}
+@media print{.mobile-bottom,.bulk,.delete,button,.sample-select input,.contact-panel{display:none!important}.sample{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">Vinařský dům Kopeček · laboratorní služby</div>
+<h1>Jaké rozbory potřebujete?</h1>
+<p class="lead">Každý řádek odpovídá <strong>jedné lahvičce</strong>. Pokud posíláte 10 vzorků, nastavíte jejich počet jedním kliknutím. Rozbory pak přiřadíte všem najednou nebo každému zvlášť.</p>
+</header>
+<section class="panel" aria-labelledby="samples-title" id="samples-panel">
+<div class="title-row"><span class="step-no">1</span><div><h2 id="samples-title">Připravte vzorky</h2><p class="muted">Na lahvičky stačí napsat čísla 1, 2, 3… Odrůdy jsou nepovinné.</p></div></div>
+<div class="controls"><div><label for="count-input">Počet lahviček</label><input id="count-input" type="number" min="1" max="100" value="1" inputmode="numeric"></div><button class="secondary" type="button" onclick="setCount()">Nastavit počet</button><button type="button" class="text-button" onclick="addSamples(1)">+ Přidat 1 vzorek</button></div>
+<div class="steps-note" id="count-hint">Připraven 1 vzorek.</div>
+</section>
+<section class="panel" aria-labelledby="assign-title" id="assign-panel">
+<div class="title-row"><span class="step-no">2</span><div><h2 id="assign-title">Přiřaďte rozbory</h2><p class="muted">Nejprve můžete nastavit rozbor všem vybraným vzorkům. Potom jen upravíte výjimky.</p></div></div>
+<div class="bulk"><div class="bulk-title"><strong>Hromadná úprava</strong><span id="selected-count">Vybrán 1 z 1 vzorků</span></div>
+<div class="controls" style="margin-top:8px"><label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="select-all" checked onchange="toggleAll(this.checked)"> Vybrat všechny vzorky</label><button class="text-button" onclick="clearSelection()" type="button">Zrušit výběr</button></div>
+<div class="bulk-line"><div><label for="bulk-kind">Hlavní rozbor / balíček</label><select id="bulk-kind"></select></div><button class="primary" type="button" id="apply-kind" onclick="applyKind()">Nastavit vybraným</button></div>
+<div class="bulk-line"><div><label for="bulk-extra">Doplňkové stanovení (volitelné)</label><select id="bulk-extra"></select></div><button class="secondary" type="button" id="apply-extra" onclick="applyExtra()">Přidat vybraným</button></div>
+<p class="hint" style="margin-top:8px">Při hromadném nastavení se mění pouze označené lahvičky. Dříve přidaná doplňková stanovení se zachovají.</p>
+</div>
+<div class="topline" style="margin-top:18px"><h3 style="margin:0">Seznam lahviček</h3><span class="muted" id="sample-status"></span></div>
+<div class="sample-head" aria-hidden="true"><div>Vzorek</div><div>Označení (volitelné)</div><div>Hlavní rozbor</div><div>Další testy</div><div style="text-align:right">Cena</div><div></div></div>
+<div id="sample-list" class="sample-list"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center"><button type="button" class="secondary" onclick="addSamples(1)">+ Další vzorek</button><span class="muted">Výběr rozboru lze měnit i přímo u každého řádku.</span></div>
+<p class="warning" style="margin-top:14px"><b>Testovací kalkulace:</b> Balíčky s dosud nepotvrzenou cenou mají dočasně 1 Kč / vzorek. Ceny doplňkových stanovení jsou orientační. Před objednávkou vše potvrdí laboratoř.</p>
+</section>
+<section class="panel" id="summary" aria-labelledby="summary-title">
+<div class="title-row"><span class="step-no">3</span><div><h2 id="summary-title">Zkontrolujte poptávku</h2><p class="muted">Přehled podle typů rozborů – i když má každý vzorek jiné zadání.</p></div></div>
+<div class="summary-layout"><div><h3>Vybrané rozbory</h3><ul id="breakdown" class="summary-list"></ul><h3 style="margin-top:20px">Co jednotlivé balíčky obsahují</h3><div id="descriptions" class="details-list"></div></div>
+<div class="summary-box"><div class="eyebrow">Celková poptávka</div><div class="big" id="total">0 Kč</div><p class="muted" id="total-count"></p><p class="hint">Jde o testovací, nikoliv závaznou cenu.</p><button class="primary" type="button" style="width:100%;margin-top:12px" onclick="goToContact()">Pokračovat ke kontaktu</button></div></div>
+</section>
+<section class="panel contact-panel" id="contact" aria-labelledby="contact-title">
+<div class="title-row"><span class="step-no">4</span><div><h2 id="contact-title">Kontaktní údaje</h2><p class="muted">Poptávka je zatím jen ukázka, neodesílá se na server.</p></div></div>
+<div class="contact-fields"><div><label for="name">Jméno a příjmení *</label><input id="name" type="text" autocomplete="name"></div><div><label for="email">E-mail *</label><input id="email" type="email" autocomplete="email"></div></div>
+<div class="contact-full"><label for="phone">Telefon (nepovinné)</label><input id="phone" type="tel" autocomplete="tel"><label for="note">Poznámka (nepovinné)</label><textarea id="note" placeholder="Například termín dodání nebo čísla šarží"></textarea></div>
+<label class="consent-line"><input id="consent" type="checkbox"><span>Seznámil/a jsem se s informacemi o zpracování osobních údajů *<br><span class="muted">Pro ostrý provoz je nutné doplnit skutečné zásady ochrany osobních údajů.</span></span></label>
+<div class="bottom-actions"><button class="primary" onclick="submitRequest()" type="button">Odeslat poptávku (test)</button><button class="secondary" onclick="copyRequest()" type="button">Zkopírovat soupis vzorků</button></div>
+<div id="message" role="status" aria-live="polite" style="margin-top:12px"></div>
+</section>
+<footer>Prototyp bez odesílání a bez přenosu dat na server. U balíčku SZPI je nutné potvrdit přesný rozsah testů. Laboratoř ověří metody, požadované objemy vzorků, případná překrytí stanovení i ceny.</footer>
+</main>
+<div class="mobile-bottom" id="mobile-bottom"><span class="mini-total" id="mobile-total">0 Kč</span><button class="primary" type="button" onclick="goToSummary()">Zkontrolovat poptávku</button></div>
+<div id="toast" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const kinds=[
+ {id:'must',category:'alpha',name:'Rozbor moštu',detail:'Cukernatost, kyseliny, pH a YAN',method:'Alpha',parameters:['Cukernatost','Kyseliny','pH','YAN']},
+ {id:'young',category:'alpha',name:'Rozbor kvasícího / mladého vína',detail:'Alkohol, cukr a kyseliny',method:'Alpha',parameters:['Alkohol','Cukr','Kyseliny']},
+ {id:'alpha-custom',category:'alpha',name:'Orientační rozbor dle vlastního výběru',detail:'Informativní balíček nebo jednotlivé parametry',method:'Alpha',parameters:[]},
+ {id:'bottling',category:'other',name:'Stabilita vína před lahvováním',detail:'Ověření stability, dávka čiření a SO₂',method:'Metodu potvrdí laboratoř',parameters:['Stabilita','Dávka čiření','SO₂']},
+ {id:'szpi',category:'oiv',name:'Víno na zatřídění SZPI',detail:'Výstupní balíček dle potvrzeného rozsahu laboratoře',method:'OIV',parameters:[]},
+ {id:'mzv',category:'oiv',name:'Víno MZV',detail:'Alkohol, cukr, kyseliny a SO₂',method:'OIV',parameters:['Alkohol','Cukr','Kyseliny','SO₂']},
+ {id:'advice',category:'other',name:'Nevím, potřebuji poradit',detail:'Rozsah rozboru navrhne laboratoř',method:'Dle domluvy',parameters:[]}
+];
+// TESTOVACÍ HODNOTA: Neznámé ceny nových balíčků = 1 Kč za vzorek.
+// Po schválení skutečných cen laboratoří je nutné tyto hodnoty nahradit.
+kinds.forEach(k=>k.price=1);
+// Význam jednotlivých stanovení podle připomínek laboratoře; bez domýšlení metod ani rozsahu SZPI.
+const testDescriptions={
+ must:{'Cukernatost':'Orientační obsah cukru v moštu','Kyseliny':'Orientační hodnota kyselin v moštu','pH':'Hodnota pH moštu','YAN':'Obsah kvasinkami asimilovatelného dusíku'},
+ young:{'Alkohol':'Orientační obsah alkoholu','Cukr':'Orientační obsah cukru','Kyseliny':'Orientační hodnota kyselin'},
+ bottling:{'Stabilita':'Ověření stability vína před lahvováním','Dávka čiření':'Určení dávky čiření','SO₂':'Stanovení oxidu siřičitého; rozsah upřesní laboratoř'},
+ mzv:{'Alkohol':'Obsah alkoholu','Cukr':'Obsah cukru','Kyseliny':'Obsah kyselin','SO₂':'Stanovení oxidu siřičitého; rozsah upřesní laboratoř'},
+ 'alpha-custom':{'Cukernatost':'Orientační obsah cukru','Alkohol':'Orientační obsah alkoholu','Cukr':'Orientační obsah cukru','Kyseliny':'Orientační hodnota kyselin','pH':'Hodnota pH','YAN':'Obsah kvasinkami asimilovatelného dusíku'}
+};
+const alphaAnalytes=['Cukernatost','Alkohol','Cukr','Kyseliny','pH','YAN'];
+// Samostatné služby z předchozí verze; vypuštěno stanovení železa (původní ID 12).
+// Ceny jsou převzaté z původního prototypu, nikoli nově potvrzený ceník.
+const extras=[
+ {id:5,name:'Stanovení volné síry (SO₂ volná – titračně)',price:50,ml:100},
+ {id:6,name:'Stanovení veškeré síry (SO₂ veškerá – titračně)',price:80,ml:100},
+ {id:7,name:'Stanovení celkových kyselin (titračně dle OIV)',price:100,ml:200},
+ {id:8,name:'Stanovení bílkovin a bílkovinné stability vína (Turbidimetr)',price:110,ml:200},
+ {id:9,name:'Stanovení těkavých kyselin (destilačně dle OIV)',price:130,ml:200},
+ {id:10,name:'Stanovení skutečného alkoholu (destilačně)',price:200,ml:500},
+ {id:11,name:'Stanovení organických kyselin a pH (kompletní profil kyselin)',price:250,ml:500},
+ {id:13,name:'Cukr: Glukóza + Fruktóza (enzymaticky OIV)',price:320,ml:200},
+ {id:14,name:'Cukr: Glukóza + Fruktóza + Sacharóza (enzymaticky OIV)',price:470,ml:200},
+ {id:15,name:'Bezcukerný extrakt (kompletní profil)',price:700,ml:500},
+ {id:16,name:'Dílčí stanovení 1 analytu (Alpha analyzátor)',price:100,ml:50}
+];
+
+
+// Používáme jednotlivé fyzické lahvičky, nikoliv skupiny rozborů.
+// Neznámé ceny balíčků v 'kinds' jsou testovací 1 Kč; u samostatných rozborů bez balíčku 0 Kč.
+const noPackage={id:'individual',name:'Pouze jednotlivá stanovení',category:'other',method:'Dle zvolených stanovení',detail:'Bez balíčku, vyberte samostatné analýzy',parameters:[],price:0};
+kinds.push(noPackage);
+const state={samples:[{id:1,label:'',kind:'',extras:[],alpha:[],open:false}],nextId:2,selected:new Set([1])};
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString('cs-CZ')+' Kč';
+const kind=id=>kinds.find(k=>k.id===id);
+const extra=id=>extras.find(x=>x.id===id);
+const sample=id=>state.samples.find(s=>s.id===id);
+const rowPrice=s=>(kind(s.kind)?.price??0)+s.extras.reduce((a,id)=>a+(extra(id)?.price??0),0);
+const total=()=>state.samples.reduce((a,s)=>a+rowPrice(s),0);
+const populated=s=>!!s.kind&&(s.kind!=='individual'||s.extras.length>0)&&(s.kind!=='alpha-custom'||s.alpha.length>0);
+const missing=()=>state.samples.filter(s=>!populated(s));
+const qtyLabel=n=>n===1?'vzorek':n<5?'vzorky':'vzorků';
+const groupNames=[['Orientační · Alpha','alpha'],['Přesné · OIV','oiv'],['Před lahvováním a další','other']];
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)}
+function optionGroupHTML(placeholder){return `<option value="">${placeholder}</option>`+groupNames.map(([name,cat])=>`<optgroup label="${esc(name)}">${kinds.filter(k=>k.category===cat).map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join('')}</optgroup>`).join('')}
+function initializeOptions(){const grouped=optionGroupHTML('— Vyberte rozbor —');$('bulk-kind').innerHTML=grouped;$('bulk-extra').innerHTML='<option value="">— Vyberte další stanovení —</option>'+extras.map(e=>`<option value="${e.id}">${esc(e.name)} (+${money(e.price)})</option>`).join('')}
+function countText(){const n=state.samples.length;$('count-hint').textContent=`Připraveno ${n} ${qtyLabel(n)}. Čísla lahviček jsou automatická.`;$('sample-status').textContent=`${n} ${qtyLabel(n)} · ${missing().length} bez dokončeného rozboru`;$('count-input').value=n}
+function setCount(){let n=Number($('count-input').value);if(!Number.isInteger(n)||n<1||n>100){toast('Zadejte počet od 1 do 100.');countText();return}
+ const old=state.samples.length;if(n<old&&state.samples.slice(n).some(s=>s.kind||s.label||s.extras.length||s.alpha.length)){if(!confirm(`Odebrat posledních ${old-n} vzorků včetně jejich nastavení?`)){countText();return}}
+ if(n>old)addSamples(n-old);else if(n<old){state.samples.splice(n);state.selected=new Set([...state.selected].filter(id=>state.samples.some(s=>s.id===id)));render()}else render()}
+function addSamples(n){if(state.samples.length+n>100){toast('Maximum je 100 vzorků.');return}for(let i=0;i<n;i++){const id=state.nextId++;state.samples.push({id,label:'',kind:'',extras:[],alpha:[],open:false});state.selected.add(id)}render()}
+function removeSample(id){if(state.samples.length===1){toast('V poptávce musí zůstat alespoň jeden vzorek.');return}state.samples=state.samples.filter(s=>s.id!==id);state.selected.delete(id);render()}
+function selectSample(id,checked){if(checked)state.selected.add(id);else state.selected.delete(id);renderSelection()}
+function toggleAll(checked){state.selected=checked?new Set(state.samples.map(s=>s.id)):new Set();renderSamples();renderSelection()}
+function clearSelection(){toggleAll(false)}
+function renderSelection(){const n=state.selected.size,m=state.samples.length;$('selected-count').textContent=`Vybráno ${n} z ${m} vzorků`;$('select-all').checked=n===m;$('select-all').indeterminate=n>0&&n<m;$('apply-kind').disabled=n===0;$('apply-extra').disabled=n===0}
+function applyKind(){const id=$('bulk-kind').value;if(!id||!kind(id)){toast('Nejprve vyberte rozbor.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){s.kind=id;s.open=id==='alpha-custom'||s.open}}render();toast(`Rozbor „${kind(id).name}“ nastaven u ${state.selected.size} vzorků.`)}
+function applyExtra(){const id=Number($('bulk-extra').value);if(!extra(id)){toast('Nejprve vyberte doplňkové stanovení.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){if(!s.kind)s.kind='individual';if(!s.extras.includes(id))s.extras.push(id)}}render();toast(`Stanovení přidáno k ${state.selected.size} vzorkům.`)}
+function changeKind(id,value){const s=sample(id);if(!s||value&&!kind(value))return;s.kind=value;s.open=value==='alpha-custom'?true:s.open;render()}
+function changeLabel(id,value){const s=sample(id);if(s)s.label=value}
+function toggleExtra(id,extraId,checked){const s=sample(id);if(!s||!extra(extraId))return;s.extras=checked?[...new Set([...s.extras,extraId])]:s.extras.filter(x=>x!==extraId);s.open=true;render()}
+function toggleAlpha(id,a,checked){const s=sample(id);if(!s||!alphaAnalytes.includes(a))return;s.alpha=checked?[...new Set([...s.alpha,a])]:s.alpha.filter(x=>x!==a);s.open=true;render()}
+function toggleDetail(id){const s=sample(id);if(s){s.open=!s.open;renderSamples()}}
+function copySettings(id){const source=sample(id);if(!source)return;const targets=state.samples.filter(s=>state.selected.has(s.id)&&s.id!==id);if(!targets.length){toast('Označte jiné vzorky, do kterých chcete zkopírovat nastavení.');return}if(!confirm(`Přepsat rozbory a doplňková stanovení u ${targets.length} dalších označených vzorků?`))return;targets.forEach(s=>{s.kind=source.kind;s.extras=[...source.extras];s.alpha=[...source.alpha]});render();toast(`Nastavení zkopírováno do ${targets.length} vzorků.`)}
+function sampleHTML(s,i){const num=String(i+1).padStart(2,'0');const k=kind(s.kind);const count=s.extras.length;
+ const extraText=count?`${count} další ${count===1?'test':count<5?'testy':'testů'}`:'Další stanovení';
+ const info=k?`${k.method}${k.parameters.length?' · '+k.parameters.join(', '):''}`:'Vyberte požadovaný rozbor';
+ const extrasHTML=extras.map(e=>`<label class="check-option"><input type="checkbox" ${s.extras.includes(e.id)?'checked':''} onchange="toggleExtra(${s.id},${e.id},this.checked)"><span>${esc(e.name)}</span><em>${money(e.price)}</em></label>`).join('');
+ const alphaHTML=s.kind==='alpha-custom'?`<h4>Stanovení analyzátorem Alpha</h4><div class="check-grid">${alphaAnalytes.map(a=>`<label class="check-option"><input type="checkbox" ${s.alpha.includes(a)?'checked':''} onchange="toggleAlpha(${s.id},'${a}',this.checked)"><span>${esc(a)}</span></label>`).join('')}</div>`:'';
+ return `<article class="sample" id="sample-${s.id}"><div class="sample-main">
+ <div class="sample-select"><input aria-label="Vybrat vzorek ${i+1} pro hromadnou úpravu" type="checkbox" ${state.selected.has(s.id)?'checked':''} onchange="selectSample(${s.id},this.checked)"><b>${num}</b></div>
+ <div class="sample-label"><input type="text" aria-label="Označení vzorku ${i+1}" placeholder="Nepovinné označení" value="${esc(s.label)}" oninput="changeLabel(${s.id},this.value)"></div>
+ <div class="sample-kind"><select aria-label="Hlavní rozbor vzorku ${i+1}" onchange="changeKind(${s.id},this.value)">${optionGroupHTML('— Vyberte rozbor —').replace(`value="${s.kind}"`,`value="${s.kind}" selected`)}</select></div>
+ <div class="sample-extras"><button type="button" class="extra-button" onclick="toggleDetail(${s.id})" aria-expanded="${s.open}">${s.open?'Skrýt testy':'+'+' '+extraText}${s.kind==='alpha-custom'&&!s.alpha.length?' · vyplnit':''}</button></div>
+ <div class="amount sample-price">${money(rowPrice(s))}</div><div class="sample-delete"><button class="delete" type="button" title="Odebrat vzorek ${i+1}" aria-label="Odebrat vzorek ${i+1}" onclick="removeSample(${s.id})">×</button></div>
+ </div><div class="sample-info">${k?`<span class="pill">${esc(k.method)}</span>${esc(k.parameters.join(' · ')||'Rozsah dle výběru / potvrzení laboratoře')}`:`<span class="empty-badge">${esc(info)}</span>`}${s.kind==='alpha-custom'&&s.alpha.length?' · Alpha: '+esc(s.alpha.join(', ')):''}</div>
+ ${s.open?`<div class="sample-detail">${alphaHTML}${s.kind==='alpha-custom'?'<div style="height:12px"></div>':''}<h4>Doplňková samostatná stanovení</h4><p class="small-muted">Vybrané testy se přidají k tomuto konkrétnímu vzorku. Pozor na možné překrytí s balíčkem.</p><div class="check-grid">${extrasHTML}</div><div class="sample-actions"><button type="button" class="secondary small" onclick="copySettings(${s.id})">Kopírovat toto nastavení do označených vzorků</button><button type="button" class="text-button" onclick="toggleDetail(${s.id})">Hotovo, sbalit</button></div></div>`:''}
+ </article>`}
+function renderSamples(){$('sample-list').innerHTML=state.samples.map(sampleHTML).join('')}
+function renderSummary(){const t=total(),n=state.samples.length;$('total').textContent=money(t);$('mobile-total').textContent=money(t);$('total-count').textContent=`${n} ${qtyLabel(n)} · ${missing().length} bez kompletního výběru`;
+ const groups=new Map();for(const s of state.samples){const key=s.kind||'none';if(!groups.has(key))groups.set(key,{name:key==='none'?'Bez vybraného rozboru':kind(key).name,count:0,price:0});let g=groups.get(key);g.count++;g.price+=rowPrice(s)}
+ $('breakdown').innerHTML=[...groups.values()].map(g=>`<li><span><b>${g.count}×</b> ${esc(g.name)}</span><span>${money(g.price)}</span></li>`).join('');
+ const chosen=[...new Set(state.samples.filter(s=>s.kind).map(s=>s.kind))];$('descriptions').innerHTML=chosen.length?chosen.map(id=>{const k=kind(id);return `<div class="details-line"><b>${esc(k.name)}</b><span>Metoda: ${esc(k.method)}</span><p>${k.parameters.length?esc(k.parameters.join(' · ')):id==='szpi'?'Přesný seznam stanovení zatím čeká na potvrzení laboratoří.':id==='alpha-custom'?'Parametry nastavíte u konkrétních vzorků.':id==='individual'?'Zvolené jednotlivé analýzy jsou uvedené u každého vzorku.':esc(k.detail)}</p></div>`}).join(''):'<p class="muted">Zatím není vybraný žádný rozbor.</p>'}
+function render(){countText();renderSamples();renderSelection();renderSummary()}
+function goToSummary(){$('summary').scrollIntoView({behavior:'smooth',block:'start'})}
+function goToContact(){$('contact').scrollIntoView({behavior:'smooth',block:'start'})}
+function getContact(){return{name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),note:$('note').value.trim(),consent:$('consent').checked}}
+function validationError(){const invalid=missing();if(invalid.length){const numbers=invalid.map(s=>state.samples.indexOf(s)+1);return `Doplňte rozbory nebo parametry u vzorků: ${numbers.join(', ')}.`}return ''}
+function requestText(){const c=getContact();return ['POPTÁVKA LABORATORNÍCH ROZBORŮ VÍNA','',...state.samples.flatMap((s,i)=>{const k=kind(s.kind);return [`Vzorek ${String(i+1).padStart(2,'0')}${s.label?' – '+s.label:''}`,`Rozbor: ${k?.name||'nevybrán'}`,`Metoda: ${k?.method||'—'}`,`Stanovení: ${s.kind==='alpha-custom'?s.alpha.join(', '):k?.parameters.join(', ')||'dle potvrzení laboratoře'}`,`Další testy: ${s.extras.map(id=>extra(id)?.name||'').join('; ')||'žádné'}`,`Testovací cena: ${money(rowPrice(s))}`,'']}),`Počet vzorků: ${state.samples.length}`,`Testovací celková cena: ${money(total())}`,'',`Jméno: ${c.name||'neuvedeno'}`,`E-mail: ${c.email||'neuveden'}`,`Telefon: ${c.phone||'neuveden'}`,`Poznámka: ${c.note||'—'}`,'','U nových balíčků je dočasně použita testovací cena 1 Kč za vzorek. Rozsah SZPI a skutečné ceny potvrdí laboratoř.'].join('\n')}
+function showMessage(t,isWarning=false){$('message').innerHTML=`<div class="${isWarning?'warning':'info'}" role="status">${esc(t)}</div>`}
+function submitRequest(){const err=validationError();if(err){showMessage(err,true);goToSummary();return}const c=getContact();if(!c.name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)||!c.consent){showMessage('Vyplňte jméno, platný e-mail a potvrďte informace o osobních údajích.',true);return}showMessage('Toto je testovací verze. Poptávka nebyla odeslána. Před nasazením bude potřeba zabezpečený formulář.')}
+async function copyRequest(){const err=validationError();if(err){showMessage(err,true);goToSummary();return}const t=requestText();try{await navigator.clipboard.writeText(t);showMessage('Soupis byl zkopírován. Poptávka se nikam neodeslala.')}catch(e){const area=document.createElement('textarea');area.value=t;area.rows=12;area.setAttribute('aria-label','Soupis ke zkopírování');$('message').replaceChildren(area);area.select()}}
+initializeOptions();render();
+</script>
+</body>
+</html>

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Poptávka laboratorních rozborů vína – Vinařský dům Kopeček</title>
-<style>FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=H9SYUQpNTHsfW8z56tlpD995EzEelmcKlncMynkbmTTcMBTtMPC02FyYRS9TUcJoMfIVYcXSh1qCcA83C1mCwi01WWw2QaJS-EkPjay87dano6H8YCbwoNOOgNg_OHXMdXDIWSkE81_tc2qg3K1U8Aa6lGwjvTE61uk3ocfw6cYrrS3oU0nHMYqZLxRjGiFm5JuLiBJ3y446tJ6ax-cUhnVGav-slBa1_uAXl_URsXuyXF6THFnA7nfGQiDMuo_9Jcmbm5c5gFEdLUzvh70j6SXnbwnJnpxPgFQHH28nWKc_jKSLTgy5ZbNUSII4rcdlAaMd7coxTzaAeQ5UsefuNA" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Tx8-IkTrFc71o8DYP_NolnWxKtT8O8egqfNRi6Y_5BERh8_0aW22rdt482j_RUDOQQrOuB9_HkoGXI9AEL1W0R7dUlMi-pdyNux76aDrM4A5UlvFpr8tP48-hIF3Dm9w0gg_Mhng4ICvD4zRxP_a8RBFJAJvMIoRA6cLJW-DPIwEr9Wx6FkibXVvGbXuDQnOX3QxSMDRgsCJQEHrxtDTv3F85HzdoORwhBHR17cmhiBLGdDILb3H0H6R_h-f-uBLlJdy4iMdD7lz0Lq4qKDI7w" charset="UTF-8"></script><style>
 :root{--ink:#243024;--muted:#667266;--olive:#657d36;--olive2:#4c622e;--light:#f5f7ef;--line:#dfe6d9;--white:#fff;--warn:#7c5c1e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:#f8f9f5;color:var(--ink);font:15px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}
+button{cursor:pointer}button:disabled{cursor:not-allowed}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9ab75a;outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:29px 20px 90px}
 h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(29px,4.2vw,45px);line-height:1.13;margin:10px 0 7px}h2{font-size:24px;margin:0 0 7px}h3{font-size:18px;margin:0 0 8px}
@@ -22,7 +22,19 @@ p{margin:0 0 12px}.lead{color:var(--muted);max-width:780px;font-size:16px;margin
 .title-row{display:flex;gap:12px;align-items:start}.step-no{flex:none;display:inline-grid;place-items:center;background:var(--light);color:var(--olive2);width:30px;height:30px;border-radius:9px;font-weight:850;font-size:14px}
 .muted{color:var(--muted);font-size:13px}.hint{color:var(--muted);font-size:12px;margin:5px 0}
 button.primary,button.secondary,button.text-button{border:1px solid var(--olive);padding:11px 15px;border-radius:9px;font-weight:750;white-space:nowrap;line-height:1.25}
-button.primary{background:var(--olive);color:#fff}button.primary:hover{background:var(--olive2)}button.secondary{color:var(--olive2);background:white}button.secondary:hover{background:#f4f8ef}button.text-button{color:var(--olive2);background:transparent;border-color:transparent;padding:6px 8px;font-size:13px}
+/* V8: explicitní vysoce kontrastní stavy tlačítek včetně Safari a zakázaného stavu. */
+button.primary{background:#344f24;color:#fff;border-color:#344f24;-webkit-text-fill-color:#fff}
+button.primary:hover:not(:disabled){background:#283e1d;border-color:#283e1d}
+button.secondary{color:#344f24;background:#fff;border-color:#657d36;-webkit-text-fill-color:#344f24}
+button.secondary:hover:not(:disabled){background:#edf4e5}
+button.text-button{color:#344f24;background:transparent;border-color:transparent;padding:6px 8px;font-size:13px;-webkit-text-fill-color:#344f24}
+button.primary:disabled,button.secondary:disabled{opacity:1;background:#e6ebe2;color:#46543d;border-color:#b9c9ae;-webkit-text-fill-color:#46543d}
+/* Hromadné přiřazení: tmavý text na světlém podkladu, nepřehlédnutelný kontrast. */
+#apply-kind{background:#e0eccc;color:#243024;border:2px solid #536e38;-webkit-text-fill-color:#243024;font-weight:800;min-height:48px;height:auto;white-space:normal;text-align:center}
+#apply-kind:hover:not(:disabled){background:#cddfb4;border-color:#3b5828;color:#182a17;-webkit-text-fill-color:#182a17}
+#apply-kind:disabled{background:#e6ebe2;color:#46543d;border:2px solid #aebfa5;-webkit-text-fill-color:#46543d;opacity:1}
+#apply-extra{min-height:48px;height:auto;white-space:normal}
+
 button.danger{color:#92584d;border-color:#ecd9d3}
 input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{width:100%;border:1px solid #ced8c6;background:white;color:var(--ink);border-radius:9px;min-height:43px;padding:10px 11px}
 input[type=checkbox]{accent-color:var(--olive);width:18px;height:18px;cursor:pointer}
@@ -39,7 +51,7 @@ label{font-weight:680;font-size:13px}label .muted{font-weight:400}
 .sample-head>div:last-child{text-align:right}
 .sample{border:1px solid var(--line);border-radius:11px;margin:0 0 8px;background:#fff;overflow:hidden}
 .sample-main{display:grid;grid-template-columns:58px minmax(100px,.9fr) minmax(190px,1.5fr) minmax(125px,.8fr) 82px 37px;align-items:center;gap:10px;padding:11px 12px}
-.sample.active{background:#fff}.sample-main .sample-select{display:flex;align-items:center;gap:8px}.sample-main .sample-select b{font-size:15px;font-variant-numeric:tabular-nums}
+.sample.active{background:#fff}.sample.is-selected{border-color:#789b59;box-shadow:inset 3px 0 0 #536e38}.sample-main .sample-select{display:flex;align-items:center;gap:8px}.sample-main .sample-select b{font-size:15px;font-variant-numeric:tabular-nums}
 .sample select{min-height:40px;padding:8px 9px;font-size:13px}.sample input[type=text]{min-height:40px;padding:8px 9px;font-size:13px}
 .sample .extra-button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px;font-size:12px;font-weight:700;color:var(--olive2);width:100%;text-align:left}
 .sample .extra-button:hover{border-color:var(--olive)}.sample .extra-button{min-height:40px}.amount{font-weight:850;text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -88,7 +100,7 @@ footer{font-size:12px;color:#728071;margin-top:13px}.mobile-bottom{display:none}
 <div class="title-row"><span class="step-no">2</span><div><h2 id="assign-title">Přiřaďte rozbory</h2><p class="muted">Nejprve můžete nastavit rozbor všem vybraným vzorkům. Potom jen upravíte výjimky.</p></div></div>
 <div class="bulk"><div class="bulk-title"><strong>Hromadná úprava</strong><span id="selected-count">Vybrán 1 z 1 vzorků</span></div>
 <div class="controls" style="margin-top:8px"><label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="select-all" checked onchange="toggleAll(this.checked)"> Vybrat všechny vzorky</label><button class="text-button" onclick="clearSelection()" type="button">Zrušit výběr</button></div>
-<div class="bulk-line"><div><label for="bulk-kind">Hlavní rozbor / balíček</label><select id="bulk-kind"></select></div><button class="primary" type="button" id="apply-kind" onclick="applyKind()">Nastavit vybraným</button></div>
+<div class="bulk-line"><div><label for="bulk-kind">Hlavní rozbor / balíček</label><select id="bulk-kind"></select></div><button class="primary" type="button" id="apply-kind" onclick="applyKind()">Přiřadit rozbor (1 vzorek)</button></div>
 <div class="bulk-line"><div><label for="bulk-extra">Doplňkové stanovení (volitelné)</label><select id="bulk-extra"></select></div><button class="secondary" type="button" id="apply-extra" onclick="applyExtra()">Přidat vybraným</button></div>
 <p class="hint" style="margin-top:8px">Můžete vybrat i „Pouze jednotlivá stanovení“. V takovém případě nastavíte konkrétní testy u příslušné lahvičky. Při hromadném nastavení se upraví jen označené lahvičky.</p>
 </div>
@@ -183,10 +195,10 @@ function setCount(){let n=Number($('count-input').value);if(!Number.isInteger(n)
  if(n>old)addSamples(n-old);else if(n<old){state.samples.splice(n);state.selected=new Set([...state.selected].filter(id=>state.samples.some(s=>s.id===id)));render()}else render()}
 function addSamples(n){if(state.samples.length+n>100){toast('Maximum je 100 vzorků.');return}for(let i=0;i<n;i++){const id=state.nextId++;state.samples.push({id,label:'',kind:'',extras:[],alpha:[],open:false});state.selected.add(id)}render()}
 function removeSample(id){if(state.samples.length===1){toast('V poptávce musí zůstat alespoň jeden vzorek.');return}state.samples=state.samples.filter(s=>s.id!==id);state.selected.delete(id);render()}
-function selectSample(id,checked){if(checked)state.selected.add(id);else state.selected.delete(id);renderSelection()}
+function selectSample(id,checked){if(checked)state.selected.add(id);else state.selected.delete(id);$('sample-'+id)?.classList.toggle('is-selected',checked);renderSelection()}
 function toggleAll(checked){state.selected=checked?new Set(state.samples.map(s=>s.id)):new Set();renderSamples();renderSelection()}
 function clearSelection(){toggleAll(false)}
-function renderSelection(){const n=state.selected.size,m=state.samples.length;$('selected-count').textContent=`Vybráno ${n} z ${m} vzorků`;$('select-all').checked=n===m;$('select-all').indeterminate=n>0&&n<m;$('apply-kind').disabled=n===0;$('apply-extra').disabled=n===0}
+function renderSelection(){const n=state.selected.size,m=state.samples.length;$('selected-count').textContent=`Vybráno ${n} z ${m} vzorků`;$('select-all').checked=n===m;$('select-all').indeterminate=n>0&&n<m;$('apply-kind').disabled=n===0;$('apply-extra').disabled=n===0;$('apply-kind').textContent=n?`Přiřadit rozbor (${n} ${qtyLabel(n)})`:'Nejdřív označte vzorky'}
 function applyKind(){const id=$('bulk-kind').value;if(!id||!kind(id)){toast('Nejprve vyberte rozbor.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){s.kind=id;s.open=id==='alpha-custom'||s.open}}render();toast(`Rozbor „${kind(id).name}“ nastaven u ${state.selected.size} vzorků.`)}
 function applyExtra(){const id=Number($('bulk-extra').value);if(!extra(id)){toast('Nejprve vyberte doplňkové stanovení.');return}if(!state.selected.size){toast('Označte vzorky, které chcete upravit.');return}for(const s of state.samples){if(state.selected.has(s.id)){if(!s.kind)s.kind='individual';if(!s.extras.includes(id))s.extras.push(id)}}render();toast(`Stanovení přidáno k ${state.selected.size} vzorkům.`)}
 // Překreslujeme pouze změněný řádek, ne všech 10/100 lahviček.
@@ -239,7 +251,7 @@ function sampleInfoHTML(s){
 function sampleHTML(s,i){const num=String(i+1).padStart(2,'0');const k=kind(s.kind);
  const extrasHTML=extras.map(e=>`<label class="check-option"><input type="checkbox" ${s.extras.includes(e.id)?'checked':''} onchange="toggleExtra(${s.id},${e.id},this.checked)"><span>${esc(e.name)}</span><em>${money(e.price)}</em></label>`).join('');
  const alphaHTML=s.kind==='alpha-custom'?`<h4>Stanovení analyzátorem Alpha</h4><div class="check-grid">${alphaAnalytes.map(a=>`<label class="check-option"><input type="checkbox" ${s.alpha.includes(a)?'checked':''} onchange="toggleAlpha(${s.id},'${a}',this.checked)"><span>${esc(a)}</span></label>`).join('')}</div>`:'';
- return `<article class="sample" id="sample-${s.id}"><div class="sample-main">
+ return `<article class="sample ${state.selected.has(s.id)?'is-selected':''}" id="sample-${s.id}"><div class="sample-main">
  <div class="sample-select"><input aria-label="Vybrat vzorek ${i+1} pro hromadnou úpravu" type="checkbox" ${state.selected.has(s.id)?'checked':''} onchange="selectSample(${s.id},this.checked)"><b>${num}</b></div>
  <div class="sample-label"><input type="text" aria-label="Označení vzorku ${i+1}" placeholder="Nepovinné označení" value="${esc(s.label)}" oninput="changeLabel(${s.id},this.value)"></div>
  <div class="sample-kind"><select aria-label="Hlavní rozbor vzorku ${i+1}" onchange="changeKind(${s.id},this.value)">${optionGroupHTML('— Vyberte rozbor —').replace(`value="${s.kind}"`,`value="${s.kind}" selected`)}</select></div>

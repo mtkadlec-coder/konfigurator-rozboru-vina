@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Konfigurátor rozborů vína – V12 | Vinařský dům Kopeček</title>
-<style>FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=3Cf-PXyOtbHXcLhACSQ1NQRNQepOfTl6AOZGwIgTYLow0li4w8E8-cr3Tv-6C4qBVBFD3M-iQOwjdX096W18GZeK97R9KpwJS2-Am4nb6OGa7m0-i4CeClzJ6zCGkF2OZqKFtvJ5ydV0LnvrcObjia7sq6PYosnbMsqwhFWHSv3fFE0RDstp7nOSoyoSb_tyB_BKZ3lDQzggfhYcDvPN3EYqEeaBnjZB3ihj5IfyEt-AJgTfvcn1XXYXv4Dr-Dsxvn-ya8m-PPdLC6vMFrOYgcL8zk_vAz-25IZnrsJ7HX0-sqsrXdhaUE1loEV2AZMPizNsNYKFjO7YCZ2jc9tAwQ" charset="UTF-8"></script><style>
+<title>Konfigurátor rozborů vína – V13 | Vinařský dům Kopeček</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=uLSRbatBT9xsj0MXrMnt9UIohMdzPLZU8lFdk4CorguFfQnvx4t8H2doSB8d1I1omKQOtbwRmYLx7hh9iXtI_sWjNtmgSWxxuR5_2vFrHBx5kQQZ-5kwKugYAS-dxevuVxNooWt02mvQ-aXGE1-L_ieiqsMEgfy-4R9KzOrX5WNXBjiCjn9yaSURRbkEBerE919AB2-Vqt08Nwz2eWJiDKbpAnDtjwIV5u-jQR8OoddKa-dFvUnbkCtZcYDFd5KMW37NaOEt2nkv5MYitwvQxKPtCR8efrLRe0--MRSgw28WDRY7fUpSIhGzY8Sq17FQ_Aa8WGaZziXN8rfA69SJ0Q" charset="UTF-8"></script><style>
 :root{--ink:#243024;--muted:#566557;--green:#365526;--green-hover:#29411d;--olive:#607a38;--line:#dce4d6;--light:#f4f7ed;--bg:#f8f9f5;--white:#fff;--error:#8a4c26}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
@@ -151,6 +151,142 @@ body.editor-floating-visible .wrap{padding-bottom:105px}
   outline:3px solid #426b26 !important;
   outline-offset:3px !important;
 }
+
+/* V13 – jednotný přístup k přístupným barvám. Všechny akční ovladače
+   mají tmavý text, plochu a okraj, nezávisle na kontextu / kroku formuláře.
+   Selektory jsou záměrně silnější než globální styly pluginů/prohlížeče. */
+#app button, #floating-save button {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  color:#1e351b !important;
+  -webkit-text-fill-color:#1e351b !important;
+  text-shadow:none !important;
+  background-image:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+#app button.btn-primary,
+#app button.btn-secondary,
+#app button.btn-save,
+#floating-save button.btn-save {
+  background:#dcefc8 !important;
+  background-color:#dcefc8 !important;
+  color:#18321a !important;
+  -webkit-text-fill-color:#18321a !important;
+  border:2px solid #477037 !important;
+  box-shadow:0 2px 0 rgba(26,60,21,.11) !important;
+  border-radius:10px !important;
+  font-weight:850 !important;
+}
+#app button.btn-primary:hover:not(:disabled),
+#app button.btn-secondary:hover:not(:disabled),
+#app button.btn-save:hover:not(:disabled),
+#floating-save button.btn-save:hover:not(:disabled),
+#app button.btn-primary:active:not(:disabled),
+#app button.btn-secondary:active:not(:disabled),
+#app button.btn-save:active:not(:disabled),
+#floating-save button.btn-save:active:not(:disabled) {
+  background:#c9e6ad !important;
+  background-color:#c9e6ad !important;
+  color:#18321a !important;
+  -webkit-text-fill-color:#18321a !important;
+  border-color:#355c25 !important;
+}
+#app button.btn-outline {
+  background:#fff !important;
+  background-color:#fff !important;
+  color:#244324 !important;
+  -webkit-text-fill-color:#244324 !important;
+  border:1.5px solid #75946a !important;
+  box-shadow:none !important;
+}
+#app button.btn-outline:hover:not(:disabled) {
+  background:#ecf4e7 !important;
+  background-color:#ecf4e7 !important;
+}
+#app button.btn-link {
+  background:transparent !important;
+  background-color:transparent !important;
+  color:#244324 !important;
+  -webkit-text-fill-color:#244324 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  min-height:40px;
+}
+#app button.btn-link:hover:not(:disabled) {
+  background:#edf5e6 !important;
+  background-color:#edf5e6 !important;
+}
+#app button.btn-danger {
+  background:#fff7f5 !important;
+  background-color:#fff7f5 !important;
+  color:#773023 !important;
+  -webkit-text-fill-color:#773023 !important;
+  border:1.5px solid #bb8074 !important;
+  box-shadow:none !important;
+}
+#app button.btn-danger:hover:not(:disabled) {
+  background:#ffece7 !important;
+  background-color:#ffece7 !important;
+}
+#app button.topic {
+  background:#fff !important;
+  background-color:#fff !important;
+  color:#233721 !important;
+  -webkit-text-fill-color:#233721 !important;
+  border:1.5px solid #b6cba8 !important;
+  box-shadow:none !important;
+}
+#app button.topic:hover:not(.selected) {
+  background:#f7fbf2 !important;
+  background-color:#f7fbf2 !important;
+  border-color:#688d52 !important;
+}
+#app button.topic.selected,
+#app button.topic[aria-pressed="true"] {
+  background:#edf7e2 !important;
+  background-color:#edf7e2 !important;
+  border:2px solid #3c662b !important;
+  box-shadow:inset 4px 0 0 #668b3c !important;
+}
+#app button.topic small {
+  color:#4a5b47 !important;
+  -webkit-text-fill-color:#4a5b47 !important;
+}
+#app button:disabled,
+#floating-save button:disabled {
+  background:#e4e9df !important;
+  background-color:#e4e9df !important;
+  color:#46543d !important;
+  -webkit-text-fill-color:#46543d !important;
+  border:2px solid #aebca4 !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+  cursor:not-allowed;
+}
+#app button:focus-visible, #floating-save button:focus-visible,
+#app summary:focus-visible {
+  outline:3px solid #426b26 !important;
+  outline-offset:3px !important;
+}
+#app .extra-details summary {
+  color:#244324 !important;
+  -webkit-text-fill-color:#244324 !important;
+  background:#fff !important;
+  background-color:#fff !important;
+}
+#app .extra-details summary:hover {
+  background:#eef6e8 !important;
+  background-color:#eef6e8 !important;
+}
+/* Klíčové průchodové akce mají vlastní identifikátory pro regresní testy. */
+#finish-order-btn, #submit-request-btn {
+  min-height:58px;
+  letter-spacing:0;
+}
+
 </style>
 </head>
 <body>
@@ -158,7 +294,7 @@ body.editor-floating-visible .wrap{padding-bottom:105px}
   <header>
     <div class="eyebrow">Vinařský dům Kopeček · Laboratorní rozbory</div>
     <h1>Rozbor vína krok za krokem</h1>
-    <div class="build-info">Testovací verze V12 · opravený kontrast tlačítka Uložit vzorek</div>
+    <div class="build-info">Testovací verze V13 · sjednocené kontrastní ovládání</div>
     <p class="lead">Začněte jedním vzorkem. Vyberte, co potřebujete zjistit, uložte výběr a teprve potom přidejte další víno. Bez nastavování počtu lahviček předem.</p>
   </header>
   <div id="app" aria-live="off"></div>
@@ -269,9 +405,9 @@ function editSample(id){const s=state.samples.find(x=>x.id===id);if(!s)return;st
 function cancelEdit(){state.editingId=null;state.draft=newDraft();show(state.samples.length?'review':'editor')}
 function deleteSample(id){const index=state.samples.findIndex(s=>s.id===id);if(index<0)return;if(!confirm(`Odebrat ${sampleTitle(state.samples[index],index)} z poptávky?`))return;state.samples.splice(index,1);if(state.samples.length)show('review');else addNext();}
 function itemHTML(s,i){return `<article class="sample-card"><div class="sample-top"><div><h3>${esc(sampleTitle(s,i))}</h3><p class="sub">${esc(topic(s.topic)?.name||'Rozbor')} · ${s.testIds.length} stanovení</p></div><span class="sample-price">${money(priceOf(s))}</span></div><details class="saved-tests"><summary>Zobrazit vybraná stanovení</summary><ul>${s.testIds.map(id=>`<li>${esc(test(id)?.name||'')}</li>`).join('')}</ul></details><div class="sample-bottom"><button type="button" class="btn btn-outline" style="min-height:39px;padding:8px 14px;font-size:13px" onclick="editSample(${s.id})">Upravit vzorek</button><button type="button" class="btn-danger" onclick="deleteSample(${s.id})">Smazat</button></div></article>`}
-function reviewHTML(){return `<section class="panel"><div class="step-label"><span class="step-dot">✓</span>Uložené vzorky</div><h2>Vaše vzorky k rozboru</h2><p class="tiny">Každý vzorek má vlastní výběr stanovení. Zde můžete zadání ještě upravit nebo vzorek odebrat.</p><div class="saved">${state.samples.map(itemHTML).join('')}</div><div class="summary-total"><span>Celkem ${state.samples.length} ${state.samples.length===1?'vzorek':state.samples.length<5?'vzorky':'vzorků'}</span><strong>${money(total())}</strong></div><div class="two-actions"><button type="button" class="btn btn-secondary" onclick="addNext()">+ Vybrat další vzorek</button><button type="button" class="btn btn-primary" onclick="show('contact')">Dokončit objednávku</button></div><div class="notice">Cena je pouze orientační. U dosud neoceněných stanovení je uvedena testovací částka 1 Kč. Nejde o závaznou objednávku.</div></section>`}
+function reviewHTML(){return `<section class="panel"><div class="step-label"><span class="step-dot">✓</span>Uložené vzorky</div><h2>Vaše vzorky k rozboru</h2><p class="tiny">Každý vzorek má vlastní výběr stanovení. Zde můžete zadání ještě upravit nebo vzorek odebrat.</p><div class="saved">${state.samples.map(itemHTML).join('')}</div><div class="summary-total"><span>Celkem ${state.samples.length} ${state.samples.length===1?'vzorek':state.samples.length<5?'vzorky':'vzorků'}</span><strong>${money(total())}</strong></div><div class="two-actions"><button type="button" class="btn btn-secondary" onclick="addNext()">+ Vybrat další vzorek</button><button type="button" class="btn btn-primary" id="finish-order-btn" onclick="show('contact')">Dokončit objednávku</button></div><div class="notice">Cena je pouze orientační. U dosud neoceněných stanovení je uvedena testovací částka 1 Kč. Nejde o závaznou objednávku.</div></section>`}
 function contactHTML(){return `<section class="panel"><div class="step-label"><span class="step-dot">4</span>Poslední krok</div><h2>Kontaktní údaje</h2><p class="tiny">Máte připraveno ${state.samples.length} ${state.samples.length===1?'víno':'vín'}. Laboratoř před zpracováním potvrdí rozsah a cenu.</p><button type="button" class="btn-link" onclick="show('review')">← Zpět k přehledu vzorků</button><div class="summary-total"><span>Součet poptávky · ${state.samples.length} ${state.samples.length===1?'vzorek':'vzorků'}</span><strong>${money(total())}</strong></div>
- <form id="contact-form" onsubmit="submitRequest(event)"><div class="contact-grid"><div><label for="name">Jméno a příjmení *</label><input required id="name" type="text" autocomplete="name" value="${esc(state.contact.name)}" oninput="state.contact.name=this.value"></div><div><label for="email">E-mail *</label><input required id="email" type="email" autocomplete="email" value="${esc(state.contact.email)}" oninput="state.contact.email=this.value"></div></div><div class="full-field"><label for="phone">Telefon (nepovinné)</label><input id="phone" type="tel" autocomplete="tel" value="${esc(state.contact.phone)}" oninput="state.contact.phone=this.value"></div><div class="full-field"><label for="note">Poznámka (nepovinné)</label><textarea id="note" placeholder="Např. číslování lahviček, termín, specifikace analytu" oninput="state.contact.note=this.value">${esc(state.contact.note)}</textarea></div><label class="consent"><input id="consent" type="checkbox" ${state.contact.consent?'checked':''} required onchange="state.contact.consent=this.checked"><span>Seznámil/a jsem se s informacemi o zpracování osobních údajů. * <small class="tiny">V ostré verzi bude doplněn odkaz na zásady ochrany osobních údajů.</small></span></label><div class="contact-actions"><button type="submit" class="btn btn-primary">Odeslat poptávku (test)</button><button type="button" class="btn btn-outline" onclick="copyRequest()">Zkopírovat soupis</button></div><div id="submit-message" aria-live="polite" role="status"></div></form><div class="notice">Jde o prototyp bez připojení k systému laboratoře. Stisknutí tlačítka nic neodešle.</div></section>`}
+ <form id="contact-form" onsubmit="submitRequest(event)"><div class="contact-grid"><div><label for="name">Jméno a příjmení *</label><input required id="name" type="text" autocomplete="name" value="${esc(state.contact.name)}" oninput="state.contact.name=this.value"></div><div><label for="email">E-mail *</label><input required id="email" type="email" autocomplete="email" value="${esc(state.contact.email)}" oninput="state.contact.email=this.value"></div></div><div class="full-field"><label for="phone">Telefon (nepovinné)</label><input id="phone" type="tel" autocomplete="tel" value="${esc(state.contact.phone)}" oninput="state.contact.phone=this.value"></div><div class="full-field"><label for="note">Poznámka (nepovinné)</label><textarea id="note" placeholder="Např. číslování lahviček, termín, specifikace analytu" oninput="state.contact.note=this.value">${esc(state.contact.note)}</textarea></div><label class="consent"><input id="consent" type="checkbox" ${state.contact.consent?'checked':''} required onchange="state.contact.consent=this.checked"><span>Seznámil/a jsem se s informacemi o zpracování osobních údajů. * <small class="tiny">V ostré verzi bude doplněn odkaz na zásady ochrany osobních údajů.</small></span></label><div class="contact-actions"><button type="submit" class="btn btn-primary" id="submit-request-btn">Odeslat poptávku (test)</button><button type="button" class="btn btn-outline" onclick="copyRequest()">Zkopírovat soupis</button></div><div id="submit-message" aria-live="polite" role="status"></div></form><div class="notice">Jde o prototyp bez připojení k systému laboratoře. Stisknutí tlačítka nic neodešle.</div></section>`}
 function submitRequest(event){event.preventDefault();$('submit-message').innerHTML='<div class="message">Konfigurátor je nyní pouze ukázka. Poptávka nebyla odeslána. Před nasazením doplníme bezpečné odesílání a potvrzení zákazníkovi.</div>';}
 function requestText(){const c=state.contact;return ['POPTÁVKA LABORATORNÍCH ROZBORŮ VÍNA','',...state.samples.flatMap((s,i)=>[`Vzorek ${i+1}${s.name?' – '+s.name:''}`,`Téma: ${topic(s.topic)?.name||'—'}`,...s.testIds.map(id=>'- '+(test(id)?.name||'')+' ('+money(test(id)?.price||0)+')'),`Mezisoučet: ${money(priceOf(s))}`,'']),`Celkem: ${money(total())}`,'',`Jméno: ${c.name||'—'}`,`E-mail: ${c.email||'—'}`,`Telefon: ${c.phone||'—'}`,`Poznámka: ${c.note||'—'}`,'','Neověřené ceny jsou testovací 1 Kč; skutečný rozsah, metody a ceny musí potvrdit laboratoř.'].join('\n')}
 async function copyRequest(){const t=requestText();try{await navigator.clipboard.writeText(t);$('submit-message').innerHTML='<div class="inline-info" style="margin-top:12px">Soupis byl zkopírován. Nic se neodeslalo.</div>'}catch(e){const area=document.createElement('textarea');area.value=t;area.rows=13;area.setAttribute('aria-label','Soupis ke zkopírování');$('submit-message').replaceChildren(area);area.focus();area.select()}}

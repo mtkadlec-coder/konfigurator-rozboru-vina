@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Laboratorní rozbory vína – konfigurátor poptávky | Vinařský dům Kopeček</title>
-<style>FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=bjvfJCEDh6ONpJS3ALoTvG42WwC9QkjT2ai9VxSW8EnJdUZX1nbHlWbcK09wJNFwGqwLs1W387QYotm4CrxIZpMU7FvmpbHWYgaFcb0S36BGqFE7DicepSpd8PWYwkwpz69Aate6Rpn5kei-uTIpJCWrqQH457JDn4FdfpfZrjEXaslBmHkT1wb0y7gYUDKzL0HsmvYxj5felz4SxLtfdguf7GtGVurnmaJ8AvGPBNMwRkhYsncasmNUppq71EeP3aUCr4uYDMw0oJpi3KHs-qPr5-JCLJ3mnI3pf7wUTr_eE_roHiC9xwhUEhppBciFsKSOFdTvDC4s3gH8xS4cAQ" charset="UTF-8"></script><style>
+<title>Konfigurátor rozborů vína – V11 | Vinařský dům Kopeček</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=A5-KYhxh-hZ_zBmx-M9t8Fa686R4mjPs9n-EFX-jBnvCSl12U0ZhlZlqrWYYG98tse5Nuj67tFxg_2fiDxBdAVJKSiC0w6b9MIlZnVvBY2P0RiVogLMcIFDyIWjiBDsK4pswk6OU3Ze_h5KuKSwUBvz6maY8kdv13hT2UDXUzUsQ-v4FZa3Nf7A5uPn8W68BxJu0WEP5lv8qxSkesA_Ivuahy4Vs8M6mc2shyxoBN_nMsE5q61A0FXu18SWlJbu20Z0dYOqRKuWpNnoWB4Zq4msv05j6ue4vj6YDN4PliZI8wKYdW0uiAFmefGwgCZ0sjWvLjbQe93EJOrG3VIaQww" charset="UTF-8"></script><style>
 :root{--ink:#243024;--muted:#566557;--green:#365526;--green-hover:#29411d;--olive:#607a38;--line:#dce4d6;--light:#f4f7ed;--bg:#f8f9f5;--white:#fff;--error:#8a4c26}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
@@ -70,13 +70,20 @@ button{border:0}
 .extra-details[open] summary::after{content:'−'}
 .extra-inner{padding:13px 14px 15px;background:#fafbf8}
 .extra-inner .test-list{margin-top:12px}
-/* Trvale dostupná hlavní akce. Pevná spodní lišta je mimo běžný obsah,
-   aby se tlačítko po zaškrtnutí testu nikdy neztratilo pod koncem stránky. */
-body.editing-sample .wrap{padding-bottom:155px}
-.draft-bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:25;width:min(940px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid #c7d7bd;border-radius:15px;background:#fff;box-shadow:0 10px 40px #2135182b;padding:12px 17px;margin:0}
-.draft-total{font-size:14px;color:var(--muted)}
-.draft-total strong{display:block;font-size:25px;color:var(--ink)}
-.draft-actions{display:flex;gap:9px;flex-wrap:wrap}
+/* V11: primární CTA je součástí obsahu, nikoliv pouze plovoucí vrstva. */
+.draft-bottom{display:block;border:2px solid #bdd1b0;background:#f4f8ef;border-radius:14px;padding:17px 18px;margin-top:20px}
+.draft-total{font-size:14px;color:var(--muted);margin-bottom:13px}
+.draft-total strong{display:block;font-size:28px;color:var(--ink)}
+.draft-actions{display:flex;gap:10px;flex-wrap:wrap}
+.draft-actions .btn-primary{flex:1;min-width:190px;min-height:56px;font-size:17px}
+.draft-actions .btn-outline{min-height:56px}
+/* Pomocná lišta se zobrazí jen pokud běžné tlačítko není na obrazovce. */
+body.editor-floating-visible .wrap{padding-bottom:105px}
+.floating-save{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:40;width:min(940px,calc(100% - 18px));padding:10px 12px;border:1px solid #aebfa3;border-radius:14px;background:#fff;box-shadow:0 6px 26px #15291535;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.floating-price{font-size:13px;color:var(--muted)}
+.floating-price strong{display:block;color:var(--ink);font-size:21px}
+.floating-save .btn{min-height:51px;flex:0 0 auto}
+.build-info{font-size:12px;color:#607a38;margin:-7px 0 15px;font-weight:650}
 .message{padding:12px 14px;border:1px solid #e8d099;color:#704d17;background:#fff8e6;border-radius:10px;margin-top:12px;font-size:13px}
 .saved{display:grid;gap:12px;margin-top:18px}
 .sample-card{border:1.5px solid var(--line);border-radius:13px;padding:17px 18px;background:#fff}
@@ -103,8 +110,8 @@ body.editing-sample .wrap{padding-bottom:155px}
 .notice{font-size:12px;color:#68501f;background:#fff7e2;border:1px solid #e9d8a4;padding:12px;border-radius:10px;margin-top:15px}
 #toast[hidden],[hidden]{display:none!important}
 #toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;background:#263f22;color:#fff;padding:10px 15px;border-radius:10px;box-shadow:0 5px 16px #0003;max-width:calc(100vw - 24px);text-align:center;font-size:13px}
-@media(max-width:680px){.wrap{padding:20px 11px 45px}body.editing-sample .wrap{padding-bottom:160px}.panel{padding:17px;border-radius:14px}.topic-grid{grid-template-columns:1fr;gap:9px}.topic{min-height:0;padding:13px 16px}.topic.selected{padding:12.5px 15.5px}.test-row{padding:12px 11px;gap:9px}.test-price{font-size:13px}.two-actions{grid-template-columns:1fr}.two-actions .btn{width:100%}.contact-grid{grid-template-columns:1fr}.draft-bottom{align-items:center;flex-wrap:nowrap;gap:10px;padding:11px 12px;bottom:max(6px,env(safe-area-inset-bottom));width:calc(100% - 12px)}.draft-total{font-size:12px;line-height:1.35;min-width:0}.draft-total strong{font-size:21px;margin-top:2px}.draft-actions{display:flex;flex:0 1 auto;min-width:0;gap:6px}.draft-actions .btn{padding:10px 12px;min-height:49px;flex:1;font-size:14px}.draft-actions .btn-outline{padding:9px}.sample-top{gap:7px}.summary-total strong{font-size:24px}}
-@media(max-width:360px){.draft-bottom{flex-wrap:wrap}.draft-actions{width:100%}.draft-actions .btn{width:100%}body.editing-sample .wrap{padding-bottom:210px}}
+@media(max-width:680px){.wrap{padding:20px 11px 45px}body.editor-floating-visible .wrap{padding-bottom:120px}.panel{padding:17px;border-radius:14px}.topic-grid{grid-template-columns:1fr;gap:9px}.topic{min-height:0;padding:13px 16px}.topic.selected{padding:12.5px 15.5px}.test-row{padding:12px 11px;gap:9px}.test-price{font-size:13px}.two-actions{grid-template-columns:1fr}.two-actions .btn{width:100%}.contact-grid{grid-template-columns:1fr}.draft-bottom{padding:14px}.draft-actions{display:flex;flex-direction:column}.draft-actions .btn-primary{min-width:0;width:100%}.floating-save{width:calc(100% - 12px);padding:9px 10px;gap:7px}.floating-price{font-size:12px}.floating-price strong{font-size:20px}.floating-save .btn{font-size:14px;padding:10px 12px}.sample-top{gap:7px}.summary-total strong{font-size:24px}}
+@media(max-width:360px){.floating-save .btn{font-size:13px;padding:10px 9px}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -113,12 +120,14 @@ body.editing-sample .wrap{padding-bottom:155px}
   <header>
     <div class="eyebrow">Vinařský dům Kopeček · Laboratorní rozbory</div>
     <h1>Rozbor vína krok za krokem</h1>
+    <div class="build-info">Testovací verze V11 · opravené ukládání vzorků</div>
     <p class="lead">Začněte jedním vzorkem. Vyberte, co potřebujete zjistit, uložte výběr a teprve potom přidejte další víno. Bez nastavování počtu lahviček předem.</p>
   </header>
   <div id="app" aria-live="off"></div>
   <footer class="footer">Testovací prototyp. Odesílání není napojeno a údaje se neukládají na server. U neověřených cen používáme 1 Kč, finální cenu, metody a rozsah testů potvrdí laboratoř. Stanovení železa není v nabídce.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<div class="floating-save" id="floating-save" hidden role="group" aria-label="Uložení vzorku"><div class="floating-price">Cena vybraných testů<strong id="floating-price">0 Kč</strong></div><button type="button" class="btn btn-primary" id="floating-save-btn" onclick="saveSample()">Uložit vzorek</button></div>
 <script>
 'use strict';
 // Ceny vycházejí ze staršího prototypu; nové nebo nepotvrzené ceny jsou pro výpočet 1 Kč.
@@ -166,7 +175,29 @@ function priceOf(s){return s.testIds.reduce((sum,id)=>sum+(test(id)?.price||0),0
 function total(){return state.samples.reduce((sum,s)=>sum+priceOf(s),0)}
 function sampleTitle(s,i){return s.name||`Vzorek ${String(i+1).padStart(2,'0')}`}
 function show(view){state.view=view;render();window.scrollTo(0,0)}
-function render(){document.body.classList.toggle('editing-sample',state.view==='editor');const root=$('app');root.innerHTML=state.view==='editor'?editorHTML():state.view==='review'?reviewHTML():contactHTML();if(state.view==='editor')syncEditor();}
+let saveObserver;
+function render(){
+ if(saveObserver){saveObserver.disconnect();saveObserver=null;}
+ const root=$('app');
+ root.innerHTML=state.view==='editor'?editorHTML():state.view==='review'?reviewHTML():contactHTML();
+ if(state.view==='editor'){syncEditor();setupSaveVisibility();}
+ else {document.body.classList.remove('editor-floating-visible');$('floating-save').hidden=true;}
+}
+function setupSaveVisibility(){
+ const inlineButton=$('save-btn');
+ if(!inlineButton)return;
+ if(!('IntersectionObserver' in window)){
+  // Při starším prohlížeči zůstává standardní, vždy dostupné tlačítko přímo za součtem.
+  $('floating-save').hidden=true;return;
+ }
+ saveObserver=new IntersectionObserver(entries=>{
+  if(state.view!=='editor')return;
+  const visible=entries[0].isIntersecting;
+  $('floating-save').hidden=visible;
+  document.body.classList.toggle('editor-floating-visible',!visible);
+ },{threshold:0.1});
+ saveObserver.observe(inlineButton);
+}
 function topicHTML(t){const active=state.draft.topic===t.id;return `<button class="topic${active?' selected':''}" type="button" aria-pressed="${active}" onclick="chooseTopic('${t.id}')"><strong>${esc(t.name)}</strong><small>${esc(t.description)}</small>${active?'<span class="chosen" aria-hidden="true">✓</span>':''}</button>`}
 function testHTML(t,extra=false){const checked=state.draft.testIds.includes(t.id);return `<label class="test-row${checked?' is-checked':''}" ${extra?'data-extra="1"':''}><input type="checkbox" ${checked?'checked':''} onchange="toggleTest('${t.id}',this.checked)"><span class="test-body"><strong>${esc(t.name)}</strong><small>${esc(t.description)}${t.unknown?' · Cena 1 Kč je testovací':''}</small></span><span class="test-price">${money(t.price)}</span></label>`}
 function editorHTML(){const d=state.draft,t=topic(d.topic),recommended=t?.recommended||[];const extraList=tests.filter(x=>!recommended.includes(x.id));return `
@@ -189,7 +220,10 @@ function editorHTML(){const d=state.draft,t=topic(d.topic),recommended=t?.recomm
 function chooseTopic(id){if(state.draft.topic===id)return;if(state.draft.testIds.length&&!confirm('Při změně tématu se smaže aktuální výběr stanovení tohoto rozpracovaného vzorku. Pokračovat?'))return;state.draft.topic=id;state.draft.testIds=[];render();$('tests-section')?.scrollIntoView({block:'nearest'});}
 function toggleTest(id,checked){if(!test(id))return;const set=new Set(state.draft.testIds);if(checked)set.add(id);else set.delete(id);state.draft.testIds=[...set];syncEditor();}
 function toggleRecommended(on){const t=topic(state.draft.topic);if(!t)return;const set=new Set(state.draft.testIds);t.recommended.forEach(id=>on?set.add(id):set.delete(id));state.draft.testIds=[...set];$('tests-section').querySelectorAll('input[type="checkbox"]').forEach(cb=>{const label=cb.closest('label');const name=label?.querySelector('strong')?.textContent;const matching=tests.find(x=>x.name===name);if(matching){cb.checked=set.has(matching.id);label.classList.toggle('is-checked',cb.checked)}});syncEditor();}
-function syncEditor(){const d=state.draft;const n=d.testIds.length;$('selected-count').textContent=n;$('draft-total').textContent=money(priceOf(d));const b=$('save-btn');b.disabled=!d.topic||n===0;b.textContent=n>0?(state.editingId===null?'Uložit vzorek':'Uložit změny'):'Vyberte stanovení';const section=$('tests-section');if(section){section.querySelectorAll('label.test-row').forEach(label=>{const cb=label.querySelector('input');label.classList.toggle('is-checked',cb.checked)});const recommended=topic(d.topic)?.recommended||[];$('extra-count').textContent=d.testIds.filter(id=>!recommended.includes(id)).length?`(${d.testIds.filter(id=>!recommended.includes(id)).length} vybráno)`:'';}}
+function syncEditor(){const d=state.draft;const n=d.testIds.length;$('selected-count').textContent=n;$('draft-total').textContent=money(priceOf(d));const b=$('save-btn');b.disabled=!d.topic||n===0;
+ b.textContent=n>0?(state.editingId===null?'Uložit vzorek':'Uložit změny'):'Vyberte stanovení';
+ const fb=$('floating-save-btn');fb.disabled=b.disabled;fb.textContent=b.textContent;
+ $('floating-price').textContent=money(priceOf(d));const section=$('tests-section');if(section){section.querySelectorAll('label.test-row').forEach(label=>{const cb=label.querySelector('input');label.classList.toggle('is-checked',cb.checked)});const recommended=topic(d.topic)?.recommended||[];$('extra-count').textContent=d.testIds.filter(id=>!recommended.includes(id)).length?`(${d.testIds.filter(id=>!recommended.includes(id)).length} vybráno)`:'';}}
 function filterExtra(value){let shown=0;const q=value.toLocaleLowerCase('cs-CZ').trim();document.querySelectorAll('[data-extra="1"]').forEach(el=>{const text=el.querySelector('.test-body').textContent.toLocaleLowerCase('cs-CZ');const match=text.includes(q);el.hidden=!match;if(match)shown++});$('no-test-match').hidden=shown>0;}
 function saveSample(){const d=state.draft;if(!d.topic||!d.testIds.length){$('editor-message').innerHTML='<div class="message">Vyberte téma a alespoň jedno konkrétní stanovení.</div>';return;}const saved={id:state.editingId??state.nextId++,name:d.name.trim(),topic:d.topic,testIds:[...d.testIds]};if(state.editingId===null)state.samples.push(saved);else{const index=state.samples.findIndex(s=>s.id===state.editingId);if(index>=0)state.samples[index]=saved;}state.editingId=null;state.draft=newDraft();show('review');toast('Vzorek byl uložen.');}
 function addNext(){state.editingId=null;state.draft=newDraft();show('editor')}
